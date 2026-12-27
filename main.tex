@@ -1,0 +1,1129 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=6.32in,textheight=9in,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,64,96}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdfauthor={Qian Peng and Peiwei Wu},pdftitle={Sharp Furstenberg bounds for affine flats in all dimensions}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\clubpenalty=9000
+\widowpenalty=9000
+\title{Sharp Furstenberg bounds for affine flats\\in all dimensions}
+\author{Qian Peng\thanks{Corresponding author: qianpeng@student.unimelb.edu.au} \and Peiwei Wu}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How small can a subset of Euclidean space be if it meets every member of a
+$t$-dimensional family of affine $k$-planes in dimension at least $s$?
+We prove that the minimum Hausdorff dimension equals Gan's Furstenberg
+index for all $1\le k<n$ and construct compact examples attaining it.
+In codimension $m$, each unused base coordinate accounts for up to $m$
+dimensions of the family. We remove such coordinates by selecting a
+coefficient column together with a scale. Once $s>k-1$, we slice the
+base by lines. A weighted estimate for projections of matrices controls
+the line parameters even when the slice is chosen through a point of the
+intersection. We include a proof of the affine-line estimate using the
+planar incidence theorem of Ren and Wang and the three-dimensional tube
+theorem of Wang and Zahl.
+\end{abstract}
+
+\section{The dimension bound}
+An affine plane can turn around a line without moving any point on that
+line. In $\mathbb R^4$ the planes containing a fixed line form a
+two-dimensional family. Thus two dimensions of plane parameters can be
+invisible if the prescribed intersections fit on the line. Once those
+intersections have dimension greater than one, the same construction
+is impossible. The integer thresholds in the following formula reflect
+this change.
+
+Write $A(n,k)$ for the affine Grassmannian with a smooth Riemannian
+metric and $\dim$ for Hausdorff dimension. Put $m=n-k$. For $0<s\le k$ set
+\[
+ h=\lceil s\rceil,\quad \sigma=s-h+1,\quad b=k-h,\quad T=(t-mb)_+,
+ \qquad H_\sigma(v)=\min\{v,(\sigma+v)/2,1\}.
+\]
+Thus $0<\sigma\le1$. Write $T=(h+1)j+u$ with $0\le j<m$ an integer
+and $0\le u\le h+1$. At internal multiples of $h+1$ either choice gives
+the same value in
+\[
+ D_{m,k}(s,t)=j+H_\sigma(u),\qquad F(s,t;n,k)=s+D_{m,k}(s,t). \tag{1}\label{eq:1}
+\]
+
+\begin{theorem}\label{thm}
+Let $1\le k<n$, $0<s\le k$ and $0\le t\le(k+1)m$. Suppose
+$E\subset\mathbb R^n$ and a nonempty family $\mathcal P\subset A(n,k)$ satisfy
+\[
+ \dim\mathcal P\ge t,\qquad \dim(E\cap P)\ge s\quad(P\in\mathcal P).
+\]
+Then
+\[
+ \boxed{\dim E\ge s+j+\min\{u,(\sigma+u)/2,1\}.}
+\]
+For each choice of the parameters there are compact $E$ and $\mathcal P$
+with $\dim E=F(s,t;n,k)$ and $\dim\mathcal P=t$. At $s=0$, if every
+intersection must be nonempty, the sharp minimum is $(t-km)_+$.
+\end{theorem}
+
+The family is measured in the full affine Grassmannian. For example, the
+lines in a fixed plane have two dimensions of parameters and one dimension
+of directions. Prescribing the directions gives a different extremal
+problem. We require neither measurable selections of the intersections
+nor regularity of the family.
+
+\subsection{The first case with two base and two transverse coordinates}
+For $k=2$ and $n=4$ the table gives the amount by which the minimum exceeds $s$.
+\begin{center}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{ccc}
+\hline
+Intersection dimension & Family dimension & Gain $D_{2,2}(s,t)$\\
+\hline
+$0<s\le1$ & $0\le t\le2$ & $0$\\
+$0<s\le1$ & $2\le t\le4$ & $H_s(t-2)$\\
+$0<s\le1$ & $4\le t\le6$ & $1+H_s(t-4)$\\
+$1<s\le2$ & $0\le t\le3$ & $H_{s-1}(t)$\\
+$1<s\le2$ & $3\le t\le6$ & $1+H_{s-1}(t-3)$\\
+\hline
+\end{tabular}
+\end{center}
+Take $t=7/2$. For $s=1/2$ one can remove a coordinate, leaving
+$3/2$ dimensions of line parameters. The minimum is
+$1/2+H_{1/2}(3/2)=3/2$. For $s=3/2$ a line slice carries a
+half-dimensional intersection and retains $5/2$ dimensions of line
+parameters. Restoring the slicing coordinate gives
+$3/2+1+H_{1/2}(1/2)=3$.
+
+\subsection{Earlier results and the two reductions}
+Formula \eqref{eq:1} is Gan's numerical index for prime fields
+\cite[Definition~2.1]{Gan}. His $d,m,\tau$ correspond to our $h-1,j,u$
+when $T>0$ and the positive remainder is used. In Euclidean space,
+H\'era \cite{Hera} obtained lower bounds for fractional intersections
+with affine subspaces. For lines her bound $s+t/2$ agrees with
+\eqref{eq:1} at even $t$. The planar bound is due to Ren and Wang
+\cite{RW}. For unions of entire lines the exponent agrees with
+Zahl's solution of the Oberlin problem \cite{Zahl}. For hyperplanes,
+Cs\"ornyei and Stull \cite{CS} treated the range $s>n-2$, and
+Nie \cite[Theorems~1.1 and 3.1]{Nie} obtained the full hyperplane
+bound for Borel $E$ by a radial projection reduction that lowers the
+family exponent by one at each step.
+
+We represent a flat as a graph $x\mapsto M(1,x)^\top$. A point of
+the intersection specifies a base point $x$, called a mark. The quantity
+we estimate is the information about $M$ conveyed by one marked graph
+point at a prescribed resolution. The conditional distribution of marks
+can vary with $M$. This freedom matters in both reductions.
+
+\paragraph{Removing a coordinate.}
+When $s\le k-1$, projecting the marks onto $k-1$ coordinates can
+preserve their exponent. To evaluate the smaller matrix we must subtract
+the contribution of one column of $M$. Fixing that column to full
+precision could reveal many early digits of the other entries.
+Section~6 chooses a starting cube together with the column. Its label
+accounts for the information at the coarser scales, and maximality
+gives uniform bounds at all finer scales.
+
+\paragraph{Restricting to a line.}
+When $s>k-1$, the relevant projections of $M$ are its restrictions
+to two homogeneous coordinates. Section~3 adapts the broad and narrow
+argument of Zahl \cite[Section~2]{Zahl} to graphs with several base
+coordinates. The estimate retains the mass of each restriction.
+Section~7 uses this dependence to control the bias from selecting a
+line through a random mark.
+
+The line estimate we need is the finite information inequality of
+Peng and Wu \cite[Section~2, equation~(3)]{PW}. Sections~4 and~5 give
+another derivation. We project two rows at a time and allow the other
+rows to have a different resolution. This permits the use of a
+three-dimensional tube estimate at every stage. Sections~8 and~9 pass
+to arbitrary sets and construct compact extremizers.
+
+\section{A finite information statement}
+
+All logarithms are binary. We use half-open dyadic cells. A mark is the base coordinate of a
+chosen point on the graph. Put \([z]_i=2^{-i}\lfloor 2^i z\rfloor\) coordinatewise. An exponent
+\(v\) through depth \(N\) with constant \(C\) means mass at most \(C2^{-vi}\) on each dyadic
+cell at each \(0\le i\le N\). Balls, translated grids and bounded enlargements at comparable
+radii change constants by bounded factors. Supports lie in fixed bounded charts. We allow finite
+laws with arbitrary real atoms. We call a constant \(K_N\ge1\) subpower if \(\log K_N=o(N)\).
+All input and mark exponents for probability laws in an asymptotic assertion have constants
+\(2^{o(N)}\), uniformly in the indicated conditionings, unless explicitly stated otherwise.
+
+Let \(M\in\mathbb R^{m\times(k+1)}\) have exponent \(t\). Given \(M\), a mark \(X\in\mathbb
+R^k\) has exponent \(s\). Write \(w(x)=(1,x)^\top\) and put
+\[
+             Y_N=([X]_N,[Mw(X)]_N).
+\]
+Writing \(H\) for Shannon entropy and \(I\) for mutual information in bits, we prove
+\[
+                 I(M;Y_N)\ \ge\ N D_{m,k}(s,t)-o(N).                        \tag{2}\label{eq:2}
+\]
+In other words, every sequence of such experiments satisfies \(\liminf_{N\to\infty}I(M;Y_N)/N\ge
+D_{m,k}(s,t)\). For any fixed envelope on the constants they are uniform, since a violating
+sequence could otherwise be selected. In particular one can apply them in arbitrarily many
+conditional laws and average. An estimate at depth \(r\le N\) has error \(o(N)\) if the
+constants are \(2^{o(N)}\). On a subsequence with \(r\gtrsim N\) this follows directly, and for
+\(r=o(N)\) the claimed lower bounds follow from nonnegativity. We use the same convention for a
+sum of two depths.
+
+We record a few details about finite Shannon information. If a statistic \(Z\) has at most \(K\)
+possibilities given \(Y\), the chain rule gives \(I(L;Y)\ge I(L;Z)-\log K\). The same holds
+conditionally. Thus fixed bounded invertible changes of coordinates within a chart cost \(O(1)\)
+bits when the rounded data determine the changed observation to bounded ambiguity. A coarsening
+of the input mixes the conditional mark laws. Rounding the input matrix at the observation scale
+gives a new observation recoverable with bounded ambiguity, using the observed mark bin. If
+\(J\) is a function of the input \(L\), then
+\[
+ I(L;Y)=I(J;Y)+I(L;Y\mid J).
+\]
+In particular discarding input mass \(o(1)\) costs \(o(N)\) in a lower bound. An event depending
+on both variables costs at most the entropy of its indicator in addition, by adjoining that
+indicator to the observation. We use the same inequalities for projections of the input, always
+retaining the original observation until the comparison by bounded ambiguity.
+More precisely, if an event \(A\) of probability \(1-\epsilon_N\) is retained, then
+\[
+ I(L;Y)\ge (1-\epsilon_N) I(L;Y\mid A)-1,
+\]
+where the conditional information is computed in the normalized restriction. This follows by
+expanding \(I(L;Y,\mathbf{1}_A)\) in both orders. The observation takes \(2^{O(N)}\) possible
+values, so the loss is \(o(N)\) if \(\epsilon_N\to0\).
+
+\section{Projections of a family of matrices}
+
+Here \(d\) denotes the number of columns and \(m\) the number of rows. For \(0\le t\le md\)
+write \(t=dj+v,\ 0\le v\le d,\ 0\le j<m\), and define
+\[
+                  P_{d,l}(t)=lj+\min(v,l),\qquad 1\le l\le d.              \tag{3}\label{eq:3}
+\]
+The next estimate concerns \(M\mapsto MA\) for a random \(d\times l\) matrix \(A\) with
+independent uniform entries in a fixed bounded interval, say \([-2,2]\). Bounded joint densities
+on bounded boxes are allowed by comparison. Constants can depend on those boxes. The probability
+estimates are joint in the projection and a sampled input. They apply to restrictions with their
+\emph{original} mass.
+
+The first column is the essential geometric step. In an affine chart each matrix is a graph. At
+a point where many tangent directions are available we use a transverse tube estimate. Otherwise
+the slopes occupy few cells, and we can rescale those cells separately.
+
+\subsection{A transverse tube inequality}
+
+We include the small-loss form used below. Let \(2\le L\le n\), \(p=L/(L-1)\). For each \(i\le
+L\) let \(f_i\) be a finite sum of indicators of radius \(C\delta\) tubes with nonnegative
+weights of sum \(W_i\), on a fixed bounded domain in \(\mathbb R^n\). Suppose the directions
+come from fixed small neighborhoods of independent directions, sufficiently small relative to
+their independence and \(\epsilon>0\). Then
+\[
+            \int\prod_{i=1}^L f_i^{1/(L-1)}
+             \lesssim_\epsilon \delta^{n-\epsilon}
+                            \prod_{i=1}^L W_i^{1/(L-1)}.                    \tag{4}\label{eq:4}
+\]
+Finite decompositions into such neighborhoods are allowed with a constant depending on a fixed
+transversality threshold.
+
+Here are details of the elementary induction on scales for \eqref{eq:4}. By a fixed invertible
+linear transformation, covering the domain by boundedly many cubes and changing the initial
+radius by a fixed factor, work on the unit cube with directions within \(c/K\) of the first
+\(L\) coordinate axes. Extend axes to infinite lines. Choose \(K\) large and fixed, then the
+neighborhoods small. At a subdivision into \(K^n\) cubes each tube of radius at most \(1/K\)
+meets cubes with only \(O_n(1)\) possible tuples of indices other than its own axis index. Thus
+the weights of tubes meeting a cube \(Q\) are bounded by functions \(g_i(\widehat Q_i)\) of
+those other indices, of sums at most \(C_n W_i\). The discrete Loomis--Whitney inequality gives
+\[
+             \sum_Q \prod_i g_i(\widehat Q_i)^{1/(L-1)}
+               \le \prod_i\left(\sum g_i\right)^{1/(L-1)}.
+\]
+Indeed fix the last \(n-L\) indices, use the ordinary \(L\)-variable inequality (iterated
+H\"older), then sum over the fixed indices using H\"older and monotonicity of sequence norms.
+Rescale each cube to unit size. The induction constant for the integral at radius \(r\le1/K\) is
+therefore at most \(C'_n K^{-n}\) times the constant at \(Kr\). For \(r>1/K\) the trivial
+estimate suffices. Taking \(C'_n\le K^\epsilon\) proves \eqref{eq:4}. The initial coordinate
+change is made only once.
+
+\subsection{One column}
+
+\begin{lemma}[One-column moment bound]
+Let \(\mu\) be a positive finite atomic measure of mass \(T_0\) in a bounded matrix chart with
+exponent \(t\) and constant \(C\) through depth \(N\), \(\delta=2^{-N}\). Write
+\(a=P_{d,1}(t)\). There is \(p>1\) such that for every \(\epsilon>0\),
+\[
+ \mathbb E_z\int
+       \mu\{M': |(M'-M)z|\le C_0\delta\}^{p-1}d\mu(M)
+      \ \lesssim_{\epsilon,C_0}\ \delta^{a(p-1)-\epsilon} C^{p-1}T_0.        \tag{5}\label{eq:5}
+\]
+Here \(z\) is one random column. The constants on the right do not depend on \(T_0,C,N\).
+
+\end{lemma}
+\begin{proof}
+For \(d=1\) take \(p>1\) so small that \(m(p-1)<1\), and integrate the direct bound
+\(O(C(\delta/|z|)^t)\), capped by \(T_0\). Now take \(d\ge2\). Reduce \(t\) for this proof to
+\(t_0=dj+\beta\), \(\beta=\min(v,1)\), so \(a=j+\beta\). Set \(r=d-1,\ n_0=r+m,\ L=r+j+1\le
+n_0,\ p=L/(L-1)\). First consider \(z=(1,x)^\top\) with \(x\in[-1,1]^r\). Write the affine graph
+as \(b+Sx\). For any fixed large \(C_1\) put
+\[
+ f(x,y)=\delta^{-m}\int \mathbf{1}_{|y-b-Sx|\le C_1\delta}\,d\mu(b,S).
+\]
+We claim
+\[
+ \int_{[-1,1]^r\times\mathbb R^m} f^p
+      \lesssim_\epsilon C^{p-1}T_0\,
+                      \delta^{-(m-a)(p-1)-\epsilon}.                       \tag{6}\label{eq:6}
+\]
+Use the following argument on the unit coefficient cube, splitting an initially bounded chart
+into finitely many translates. Subtracting a fixed affine graph from \(y\) preserves volume and
+all the estimates. We give the induction because the factor in the narrow case depends on the
+dimension of the flat.
+
+Fix a small dyadic \(\rho\), independent of \(\delta\). At a point weight each incident graph by
+its mass. Call it narrow if at least half this weight has tangent \(r\)-planes lying within
+\(\rho\) of some linear subspace of dimension \(L-1=r+j\). Here distance means the maximum
+distance of a unit tangent vector to that subspace. At points with zero weight there is nothing
+to prove.
+
+\paragraph{Broad points.} At any remaining point of positive weight one can choose \(L\)
+directions, each in the tangent plane of an incident graph, whose exterior product is bounded
+below by a positive constant depending on \(\rho\), with a fixed positive fraction of the weight
+available at each choice. Indeed extend the span of the previous choices to dimension \(L-1\).
+At least half the weight supplies a unit vector of distance greater than \(\rho\) from that
+span. A finite direction net, or partition of the sphere into caps of diameter much smaller than
+\(\rho^L\), gives the choices successively with a uniform fraction per cap. Refine the caps
+sufficiently for \eqref{eq:4}. The resulting tuples belong to a fixed finite list. For a cap
+take all graphs with a tangent direction in it, choosing one such direction per graph. On our
+bounded domain each thick graph can be covered by \(O(\delta^{-(r-1)})\) tubes of radius
+\(O(\delta)\) parallel to that chosen direction, by gridding the \(r-1\) transverse coordinates
+in the graph. Each tube keeps the weight of its graph. Thus at a broad point the \(p\)-th power
+of \(f\) is bounded by a constant times the sum, over the list, of the corresponding products as
+in \eqref{eq:4} times \(\delta^{-mp}\). By \eqref{eq:4}, the total broad integral is at most
+\[
+ C_{\rho,\epsilon}\delta^{n_0-(m+r-1)p-\epsilon/2} T_0^p
+ = C_{\rho,\epsilon}\delta^{-(m-j-1)(p-1)-\epsilon/2} T_0^p.
+\]
+This fits \eqref{eq:6}, since \(a\le j+1\) and \(T_0\lesssim C\).
+
+\paragraph{Narrow points.} Use coefficient cells of side \(\rho\), with contributions \(f_Q\).
+At each such point the indicated half of the weight is in \(O(\rho^{-rj})\) cells when
+\(\delta\le\rho\). To see this, fix one of the indicated slopes \(S_0\). The \(r\) projections
+of \((e_i,S_0e_i)\) onto the chosen subspace have horizontal components forming a uniformly
+invertible matrix for small \(\rho\). Thus its vertical kernel has dimension \(j\), and every
+almost vertical vector in the subspace of horizontal size \(O(\rho)\) is within \(O(\rho)\) of
+that kernel by subtracting a bounded right inverse. Subtract the corresponding vectors for
+\(S_0\) from those for \(S\). Each column of \(S-S_0\) lies within \(O(\rho)\) of that same
+vertical \(j\)-space. This gives \(O(\rho^{-rj})\) slope cells. At the given point
+\(b=y-Sx+O(\delta)\), so there are boundedly many intercept cells per slope cell. Consequently
+\[
+             f^p\lesssim \rho^{-rj(p-1)}\sum_Q f_Q^p
+\]
+on the narrow part, with constant independent of \(\rho\).
+
+Subtract the graph of the corner of \(Q\) and scale \(y\) by \(1/\rho\). The rescaled measure
+has mass \(\mu(Q)\) and constant \(C\rho^{t_0}\) at exponent \(t_0\) by dyadic nesting. The
+integral for \(Q\) acquires the factor \(\rho^{-m(p-1)}\). Applying the smaller-depth estimate
+and summing, the factor multiplying the induction constant in \eqref{eq:6} is at most
+\[
+ C_2\rho^{(-rj-m+t_0+m-a)(p-1)+\epsilon}= C_2\rho^\epsilon
+\]
+since \(t_0-a=rj\). Choose \(\rho\) to make this at most \(1/2\) before fixing the broad
+constant. The bounded initial depths follow trivially. This proves \eqref{eq:6}.
+
+Integrating over \(y\) in a \(\delta\)-ball about each graph point and using \(C_1>C_0+2\) shows
+that the left side of \eqref{eq:5} for this chart is at most a constant times
+\(\delta^{m(p-1)}\int f^p\). For a general column divide by its largest coordinate in modulus,
+permuting columns first. On shells where that modulus is \(\asymp 2^{-i}\), the bounded-density
+integral costs \(O(2^{-id})\) times the chart integral with radius \(O(2^i\delta)\). Since
+\(a(p-1)\le(j+1)/(r+j)\le1<d\), summation, including the ball of radius \(\delta\), proves
+\eqref{eq:5}.
+\end{proof}
+
+\subsection{Several columns and local tests}
+
+\begin{lemma}[Several columns]
+Let \(\mu,C,T_0,\delta\) be as in Lemma~1, and let \(A\) have \(l\) columns as above. Given
+\(\eta>0\), there are \(c>0,C_\eta<\infty\) such that the expected \(\mu\)-mass of inputs for
+which
+\[
+           \mu\{M': |(M'-M)A|\le C_0\delta\}
+                    >2^{\eta N} C\,2^{-N P_{d,l}(t)}                       \tag{7}\label{eq:7}
+\]
+is at most \(C_\eta 2^{-cN}T_0\). The expectation is in \(A\). The same holds for collisions in
+a translated grid of mesh \(\delta\), even if the translation depends measurably on the
+projection. The norm can be any fixed Euclidean matrix norm.
+
+\end{lemma}
+\begin{proof}
+The one-column case follows from \eqref{eq:5} and Markov's inequality, taking the loss in
+\eqref{eq:5} sufficiently small. A useful strengthened form follows by applying the one-column
+result to \(\mu|_Q\) in every depth-\(i\) cell \(Q\), after dilation by \(2^i\), with exponent
+constant \(C2^{-ti}\) and remaining depth \(N-i\). Outside expected mass \(O_\xi(2^{-c_\xi
+N})T_0\), simultaneously for all \(i\) and the cell \(Q\) containing the sampled \(M\), we have
+\[
+   \mu\{M'\in Q: |(M'-M)z|\le C_0'\delta\}
+                \le 2^{\xi N} C\, 2^{-aN-(t-a)i}.                         \tag{8}\label{eq:8}
+\]
+Indeed one may use \eqref{eq:5} with \(\epsilon<\xi(p-1)/2\) and threshold factor \(2^{\xi N}\)
+at every remaining depth. Sum over \(Q\) by its original mass and then over \(i\).
+Alternatively, apply \eqref{eq:7} at depths \(N-i\ge c'_\xi N\) and the trivial cell bound at
+shorter depths, taking \(c'_\xi\) sufficiently small. This last argument gives \eqref{eq:8} for
+\(l\) columns with \(a=P_{d,l}(t)\) once \eqref{eq:7} is proved.
+
+For clarity first prove the several-column conclusion for the mass of the \emph{same grid cell}
+at mesh \(\delta\). Draw the first column \(z\). Remove the inputs failing \eqref{eq:8}, using a
+radius covering same-cell pairs. We may also exclude \(|z|<2^{-\xi N}\) at exponentially small
+cost. In a first-output cell \(V\), retain the unnormalized remaining measure. Change to an
+orthonormal basis with first vector \(z/|z|\) and let \(B\) consist of the remaining \(d-1\)
+columns of the matrix in this basis. For each depth \(i\), a \(B\)-cell and \(V\) constrain
+\(M\) to \(O(2^{m\xi N})\) original cells at depth \(i\). Each contributing cell has a surviving
+witness in \eqref{eq:8}. Hence the \(B\)-law on \(V\) has exponent \(t-a\) with constant
+\[
+                        C' \lesssim 2^{(m+1)\xi N} C\,2^{-aN}.
+\]
+In this statement the mass of \(V\) has \emph{not} been divided out. We have \(0\le t-a\le
+m(d-1)\). Conditional on \(z\), the components of the remaining random columns perpendicular to
+\(z\) have bounded densities on bounded balls in the new coordinates, uniformly in the basis.
+Equality in the remaining output grid cells forces their images under the two \(B\)'s to differ
+by \(O(2^{\xi N}\delta)\), since the first matrix column in the new basis varies by at most
+\(O(\delta/|z|)\). If the map to \(B\) has coincident atoms, their weights are added. Apply the
+induction hypothesis to \(l-1\) columns at depth \(\lfloor(1-\xi)N\rfloor\), with constant
+\(C'\). The identity
+\[
+         a+P_{d-1,l-1}(t-a)=P_{d,l}(t)
+\]
+follows by subtracting \(j+\min(v,1)\) from \(dj+v\). In the exponent the losses, apart from
+\(O(1)\) bits, are at most
+\[
+  \big(m+1+P_{d-1,l-1}(t-a)\big)\xi N + \eta' N ,
+\]
+where \(\eta'\) is the loss in the induction hypothesis. Thus, on choosing \(\xi\) and \(\eta'\)
+small enough in terms of \(\eta,d,m\), the remaining same-cell masses are bounded by \(2^{\eta
+N/3}C\,2^{-NP_{d,l}(t)}\), outside exponentially small expected mass. The errors sum over \(V\)
+with its unnormalized mass. For this argument one may use independent columns uniform on a box,
+and deduce the bounded-density case by domination.
+
+We now restore the deleted mass. After all exceptional inputs are removed, each occupied full
+projected cell has the last mass bound. If an original cell exceeds twice that bound, at least
+half its mass was deleted. Thus the original exceptional mass is at most twice the deleted mass.
+For the ball statement, a ball meets \(O_{C_0}(1)\) grid cells. Alternatively apply the same
+argument to the retained law, and charge a cell whose neighborhood has large deleted mass to
+those deleted neighbors. More explicitly, if the retained cell bound is \(B_0\), then the mass
+of retained inputs in cells with deleted neighborhood mass \(>B_0\) is at most the bounded
+overlap constant times total deleted mass. This proves \eqref{eq:7}, increasing the threshold to
+absorb constants.
+\end{proof}
+
+In later applications we take \(\eta\downarrow0\) sufficiently slowly, so polynomially many
+lists of tests still have total exceptional probability \(o(1)\). In particular, by \eqref{eq:7}
+at each depth, off such mass the projected law has exponent \(P_{d,l}(t)\) through depth \(N\)
+with constant \(2^{o(N)}C\). This assertion refers to the restricted law, with no need for a
+positive lower bound on the projection density. At depths less than a sufficiently small
+multiple of \(\eta N\) use total mass \(O(C)\). All these arguments apply to translated and
+rescaled cells.
+
+\section{Two incidence inputs and their weighted consequences}
+
+In the rest of the proof \(s\) in a line estimate lies in \((0,1]\). Put
+\[
+              G_s(2j+v)=j+H_s(v),\qquad 0\le v\le2 .
+\]
+
+\subsection{One row}
+
+We use Ren and Wang \cite[Theorem~4.1 and Definitions~1.3, 2.3 and 3.1]{RW}. In a unit chart,
+parameter squares of side \(\delta\) with normalized counting exponent \(c\in(0,2]\) each have
+\(M_0\) incident dyadic tubes with normalized counting exponent \(s\) in the tube parameters.
+With subpower constants, the union of the tube families has cardinality at least
+\(M_0\delta^{-H_s(c)+o(1)}\). It is essential that the estimate is relative to the actual
+\(M_0\).
+
+It follows that for a single affine row \(R=(a,b)\) of exponent \(c\), with the conditional mark
+assumption of Section~2,
+\[
+        I(R;[X]_N,[a+bX]_N)\ge NH_s(c)-o(N).                              \tag{9}\label{eq:9}
+\]
+The case \(c=0\) follows by nonnegativity. Assume \(c>0\). By fixed affine changes put the row
+and time in the unit chart away from chart boundaries. First round both to the mesh, writing
+\(R,x\) for the rounded variables and \(Z=(x,[a+bx]_N)\). This costs bounded ambiguity as in
+Section~2. Group events in dyadic probability ranges \([p,2p),[q,2q),[z,2z)\) for the row, the
+time conditional on the row, and the output respectively. Probabilities below \(2^{-10N}\) cost
+negligible mass by the grid cardinalities. Of the \(O(N^3)\) classes discard those of mass below
+\(N^{-6}\). In a remaining class of mass \(b_0\) there are at least \(b_0/(4p)\) rows each
+having conditional class mass at least \(b_0/2\), and hence at least \(b_0/(4q)\) times. Take
+\(M_0=\max(1,\lfloor b_0/(4q)\rfloor)\) times per such row. For example, a parameter ball
+containing \(D_0\) chosen rows has original mass at least \(pD_0\), and there are at least
+\(b_0/(4p)\) such rows in total. The two uniform counting bounds follow by domination by
+\(O(1/b_0)\) times the respective original probabilities. The dual point is \((b,a)\) and the
+line through it has slope \(-x\) and intercept \(a+bx\), giving an actual intersection of the
+dyadic tube and point square. Distinct selected times yield distinct slope cells. The cited
+bound now forces at least \(q^{-1}2^{NH_s(c)-o(N)}\) outputs of probability at least \(z\).
+
+Thus \(\log(q/z)\ge NH_s(c)-o(N)\), uniformly on retained classes. This is the information
+density up to \(O(1)\). Its entire negative part contributes at most \(1/(e\ln 2)\) in absolute
+expectation by \(-u\log_2 u\le1/(e\ln 2)\) relative to the product law. This proves
+\eqref{eq:9}.
+
+\subsection{A two-row projection test}
+
+Our second input is the tube estimate of Wang and Zahl \cite[Definition~1.3(A) and
+Corollary~1.10]{WZ}. For a family of radius-\(\delta\) neighborhoods of unit segments, all tubes
+contained in the unit ball of \(\mathbb R^3\), with pairwise intersections of volume at most
+half the tube volume, let \(Y(T)\subset T\) be measurable and put
+\(\lambda=\sum_T|Y(T)|/\sum_T|T|\). For every \(\epsilon>0\) there is a finite \(K_\epsilon\)
+such that for all sufficiently small \(\delta\),
+\[
+       |\bigcup Y(T)|\gtrsim_\epsilon
+       \delta^\epsilon \lambda^{K_\epsilon}
+             \frac{\#\mathcal T\, |T|}{\Delta},
+ \qquad \Delta=\sup_{K\ {\rm convex}}\frac{\#\{T\in\mathcal T:T\subset K\}|T|}{|K|}.      \tag{10}\label{eq:10}
+\]
+The supremum is over convex sets of positive finite volume. Only polynomial losses in the depth
+will occur in \(\Delta,\lambda^{-1}\).
+
+For a pair \(U=(R_0,R_1)\) of rows of length two put \(\pi_v U=R_0+vR_1\), \(v\) uniform in
+\([0,1/4]\). A box of widths \(w\le r\) specifies for each of the two rows a rectangle of
+half-widths \(w,r\), with independent centers and \emph{one common orthonormal frame} in
+\(\mathbb R^2\).
+
+\begin{lemma}[Projection of two rows]
+Suppose \(\nu\) is a finite atomic measure on these pairs in a fixed bounded chart and every box
+has mass at most \(Dwr\) for \(\delta\le w\le r\le1\). For \(\delta=2^{-i},\, c_0 L\le i\le L\),
+any fixed \(c_0,\xi>0\), at sufficiently large \(L\),
+\[
+  \mathbb E_v\,\nu\{U:\nu\{U':[\pi_v U']_i=[\pi_v U]_i\}>2^{\xi L}D\delta^2\}
+                 \le L^{-5}\|\nu\|.                                       \tag{11}\label{eq:11}
+\]
+The inner mass is taken before deleting any atoms. Factors \(2^{o(L)}\) can be absorbed into
+\(D\). Dyadic widths suffice by rounding up.
+
+\end{lemma}
+\begin{proof}
+Suppose \eqref{eq:11} fails. Write \(T_0=\|\nu\|\) and \(K_0=2^{\xi L}D\delta^2\). Then
+\(T_0>K_0\), and inputs with bad \(v\)-set of relative length at least \(L^{-5}/2\) have mass at
+least \(L^{-5}T_0/2\). Sample these distinct atoms independently with probabilities
+\(\nu(\{U\})/(D\delta^2)\), at most one by the smallest box bound. With positive probability the
+sample has size \(\gtrsim L^{-5}T_0/(D\delta^2)\) and every box has count \(O(L^2wr/\delta^2)\).
+Indeed the total expectation is exponentially large. Round widths upward dyadically, centers to
+a \(\delta\)-grid and angle to a \(\delta\)-net, enlarging both widths by constant factors.
+There are \(\exp(O(L))\) tests, each of mean \(O(wr/\delta^2)\) by bounded subdivision, and the
+upper tail above a sufficiently large multiple of \(L^2wr/\delta^2\) is at most \(\exp(-c L^2)\)
+by the exponential moment inequality for Bernoulli sums. The size bound follows by variance or
+the same inequality.
+
+For each selected atom take the unit segment on the graph \((v,c\,\pi_v U)\) centered at
+\(v=1/8\), with \(c>0\) fixed sufficiently small that the segment covers the test interval and
+the tube lies in the unit ball. Shade the transverse disks of radius \(\delta/2\) there at the
+bad values of \(v\). The densities are \(\gtrsim L^{-5}\). If two tubes overlap in more than
+half their volume, slicing perpendicular to the first coordinate shows their axes within
+\(O(\delta)\) at a set of times of length \(\gtrsim1\), since every slice has area
+\(O(\delta^2)\) and slopes are bounded. Interpolating at two separated times gives row
+differences \(O(\delta)\). The sample bound gives degree \(O(L^2)\) for this conflict graph.
+Keep a largest color class.
+
+For completeness take a convex \(K\) containing a tube, intersect with the closed unit ball and
+take closure. Put \(S=\{z:(0,z)\in K-K\}\). Shearing off the slope of one contained segment
+fixes vertical differences. The sheared difference body contains a fixed horizontal interval and
+\(\{0\}\times S\), hence their half-sized product. Its volume is \(O(|K|)\), for example by
+mapping a maximum-volume inscribed simplex to the standard simplex and bounding all barycentric
+coordinates in modulus by one by maximality. Thus \(|S|\lesssim|K|\). The symmetric convex set
+\(S\) contains a radius-\(\delta\) disk and lies in a rectangle of half-widths
+\(w,r\gtrsim\delta\), \(wr\lesssim|S|\). Use the direction of a longest vector and the maximum
+perpendicular component, whose spanning diamond is contained in \(S\). Comparing graph points at
+\(0\) and \(1/4\) with one fixed contained graph shows both row differences lie in a fixed
+dilate of this rectangle. The sample bound therefore gives \(\Delta=O(L^2)\). Fixed enlargements
+cost bounded factors throughout.
+
+At each \(v\) at most \(T_0/K_0\) output cells are bad. The shaded union thus has volume at most
+\(O(\delta^2 T_0/K_0)\), while \eqref{eq:10} gives at least \(\delta^\epsilon
+L^{-O_\epsilon(1)}T_0/D\). Taking \(\epsilon<\xi/2\) is a contradiction.
+\end{proof}
+
+\section{The line estimate at two resolutions}
+
+We prove \eqref{eq:2} for \(k=1\) by induction on \(m\). The case of one row follows from
+\eqref{eq:9}. Suppose the first two rows concentrate in a narrow box. Inside the box we will
+dilate them by the reciprocal of its short width. The other rows may lie in a cube of quite
+different size. To apply induction after these two dilations we allow different depths for the
+two blocks.
+
+\subsection{A rectangular estimate}
+
+Take two rows \(U\) and a block \(B\) of \(r\ge0\) further rows, all of length two. Use depths
+\(n_1,n_2\), with \(n_2=0\) for an absent block, and \(L=n_1+n_2\to\infty\). Put \(R=(U,B)\). We
+consider two cases.
+\begin{itemize}
+\item \(0<c\le2\), \(B\) absent and \(b=0\).
+\item \(c=2,\ r\ge1\), \(0\le b\le 2r\), with \eqref{eq:2} already proved for lines with \(r\) rows.
+\end{itemize}
+
+Suppose that for all pairs of cells, including depth zero, and some \(C\ge1\),
+\[
+ \Pr([U]_i=u_0,[B]_j=b_0)\le C\,2^{-ci-bj}
+       \qquad (i\le n_1,\ j\le n_2).                                      \tag{12}\label{eq:12}
+\]
+The conditional time law has exponent \(s\) through \(\max(n_1,n_2)\). Write
+\[
+ Z=([X]_{\max(n_1,n_2)},[Uw(X)]_{n_1},[Bw(X)]_{n_2}),\quad
+ A_0=H_s(c),\quad B_0=G_s(b).
+\]
+For subpower constants we claim
+\[
+                      I(R;Z)\ge A_0 n_1+B_0 n_2-o(L).                     \tag{13}\label{eq:13}
+\]
+An absent block contributes zero. For \(n_1=o(L)\) this follows by keeping the \(B\)-observation
+and using the induction hypothesis. For a short \(B\)-depth the corresponding gain can always be
+omitted at cost \(o(L)\).
+
+Put \(\alpha=\max(0,c-1)\), \(\beta=c-\alpha=\min(1,c)\). In particular \(\beta\ge A_0\). First
+assume that for every \(B\)-cell of depth \(j\) and every \(U\)-box with narrow and wide depths
+\(\ell,p\), respectively,
+\[
+    \Pr(U\in{\rm box},[B]_j=b_0)
+                \le 2^{o(L)}2^{-\alpha\ell-\beta p-bj},
+     \qquad 0\le p\le\ell\le n_1.                                         \tag{14}\label{eq:14}
+\]
+Here half-widths are \(2^{-\ell},2^{-p}\). Assume \(n_1\gtrsim L\), passing to subsequences if necessary.
+
+We detail the choice of one projection. At depth \(i\le n_1\) apply \eqref{eq:11} to the
+\(U\)-marginal with \(D=2^{o(L)}2^{(2-c)i}\), valid because \(\alpha,\beta\le1\). This bounds
+the projected cell by \(2^{o(L)+\xi L-ci}\) off the exceptions. Small \(i\) with \(ci\le\xi L\)
+need no test. When \(B\) is present, \(c=2\), and at full depth \(n_1\) apply \eqref{eq:11} also
+to the \(U\)-marginal of the \emph{unnormalized} restriction to each \(B\)-cell of depth \(j\),
+using \(D=2^{o(L)}2^{-bj}\). At each \(j\) the errors sum to at most \(L^{-5}\) in expectation.
+Remove also points in original full projected cells of mass below \(2^{-2n_1-\xi L}\), of total
+mass \(O(2^{-\xi L})\) by counting. This last step is needed only with \(B\) present. Choose
+\(v\) with total loss \(o(1)\). Erase surviving portions of full cells that have lost more than
+half their original mass, at most doubling that loss. Taking \(\xi\downarrow0\) slowly,
+normalizing the remainder gives two conclusions.
+
+\begin{enumerate}
+\item \(V=[\pi_v U]_{n_1}\) has exponent \(c\) through \(n_1\). Every surviving ancestor has a
+witness to its original mass bound.
+\item If \(B\) is present, in each surviving \(V\)-cell the conditional \(B\)-law has exponent
+\(b\) through \(n_2\). Its depth-\(j\) numerator before normalization is at most
+\(2^{-2n_1-bj+o(L)}\), and its denominator at least \(2^{-2n_1-o(L)}\).
+\end{enumerate}
+
+The observation \(Z\) determines the scalar observation for \(V\) at depth \(n_1\) with bounded
+ambiguity. In \(I(V;Z)+I(R;Z\mid V)\), \eqref{eq:9} gives the first gain in \eqref{eq:13}. The
+second term dominates \(I(B;Z\mid V)\), giving the second gain by induction. All time laws
+required here are mixtures of the original ones. This proves \eqref{eq:13} under \eqref{eq:14}.
+
+\subsection{Removing the box hypothesis}
+
+Let \(d_*\) be the infimum of the lower limits of
+\[
+                \frac{I(R;Z)-A_0 n_1-B_0 n_2}{L}
+\]
+over sequences satisfying \eqref{eq:12} with subpower constants in fixed bounded charts. Fixed
+enlargements of the charts have no effect, by fixed rescaling of the rows and the time, with
+corresponding invertible changes of the affine coefficients. A diagonal sequence attains the
+infimum as a limit, by taking log constants divided by \(L\) tending to zero. Suppose \(d_*<0\),
+and set \(A=A_0+d_*,\ B'=B_0+d_*\). For any smaller depths \(h_1,h_2\) and constant \(C\ge1\) in
+\eqref{eq:12}, possibly exponential, while the time constant remains \(2^{o(L)}\), we have
+\[
+          I(R;Z_{h_1,h_2})\ \ge\ A h_1+B'h_2-\log C-o(L).                 \tag{15}\label{eq:15}
+\]
+Here \(Z_{h_1,h_2}\) uses the indicated depths.
+
+To see this, mix \(\lceil C\rceil\) independent uniform translations of the entire coefficient
+matrix in a unit cube. For each product cell the translated mass divided by \(C2^{-ci-bj}\) is
+bounded by a fixed constant by a neighboring-cell cover. The sum of the expectations of these
+normalized masses is bounded since the volume of the product cell is \(2^{-4i-2rj}\) and
+\(c\le4,\ b\le2r\). The exponential moment bound for independent bounded variables gives a tail
+\(\exp(-\Omega(L^2))\) above a sufficiently large multiple of \(L^2\). A union over
+\(\exp(O(L))\) product cells and depths leaves a choice of translations whose uniform mixture
+has polynomial constant. Given the translation label the new observation is recovered from the
+old one to bounded ambiguity using its time bin. The information for the mixture is at most the
+original information plus \(\log\lceil C\rceil+O(1)\), by adjoining the label to the input. In
+detail, if \(J_0\) is the independent translation index and \(R'=R+u_{J_0}\), conditioning on
+\(R'\) mixes the original time kernels. For the translated observation \(Z'\) one has
+\[
+ I(R';Z')\le I(R,J_0;Z')\le H(J_0)+I(R;Z'\mid J_0)
+                  \le H(J_0)+I(R;Z_{h_1,h_2})+O(1).
+\]
+The definition of \(d_*\) gives \eqref{eq:15}, using the short-depth convention of Section~2.
+The same proof with just one block applies to isotropic laws in any matrix space and will also
+be used in Section~6.
+
+On a realizing sequence pass to a subsequence on which \(n_1/L\) converges. The limit is
+positive, since otherwise the induction estimate for \(B\) precludes a negative deficit. Fix
+\(\gamma>0\). \par Take integer depths in \eqref{eq:14}. While a box and \(B\)-cell as in
+\eqref{eq:14} have remaining mass
+\[
+                          b_i>2^{\gamma L-\alpha\ell-\beta p-bj},          \tag{16}\label{eq:16}
+\]
+remove that portion as a piece \(J=i\). This finite procedure uses original masses. Denote the
+remainder by \(J=0\), and the removed mass by \(\theta\). Let \(F\) record \((p,\ell,j)\) or the
+remainder symbol. The chain rule gives
+\[
+           I(R;Z)\ge I(J;Z\mid F)+I(R;Z\mid J).                            \tag{17}\label{eq:17}
+\]
+
+Fix a depth class of mass \(b_F>0\). The coarse input \(W=([U]_p,[B]_j)\) has bounded ambiguity
+given \(J\) on this class. Consequently the first term there is at least \(I(W;Z\mid
+F=f)-O(1)\). The rounded input \(W\) with its mixed time law gives an observation at depths
+\(p,j\) recoverable from \(Z\) to bounded ambiguity. Its product-cell constant is at most
+\(C/b_F\) by nesting. Thus \eqref{eq:15} gives the class lower bound
+\[
+                    A p+B'j-\log(C/b_F)-o(L).
+\]
+The logarithmic costs average to \(o(L)\), since \(H(F)=O(\log(2+L))\) and \(\log C=o(L)\).
+Using the coarse input here prevents a dependence on fine digits of the time law from being
+counted twice.
+
+Inside piece \(i\), let \(Q=([U]_\ell,[B]_j)\). Then \(H(Q\mid Z,J=i)=o(L)\), uniformly. Indeed,
+if \(f\) is the unit vector along the wide axis, the coefficient of the undetermined component
+of each row is \(f\cdot(1,X)\). The set where its modulus is below \(\tau<1/4\) in a bounded
+interval is empty or has length \(O(\tau)\) by linearity and the unit norm. For time constant
+\(K_L=2^{o(L)}\) and \(n_1\gtrsim L\), take \(\tau=2^{-\sqrt{L(1+\log K_L)}}\). The exceptional
+mass is \(o(1)\) even after the input restriction. On the complement two rows compatible with
+the same observation differ by \(O(2^{-\ell}/\tau)\), since their narrow components are known to
+\(O(2^{-\ell})\) and the observed time is accurate to \(2^{-n_1}\). There are \(2^{o(L)}\)
+choices there, and only \(2^{O(L)}\) on the exception. The \(B\)-cell is fixed in the piece.
+This proves the entropy assertion.
+
+Write \(b_{iq}\) for the original mass of \(J=i,Q=q\). In this conditional law subtract the two
+cell corners and dilate the two blocks by \(2^\ell,2^j\) separately. The new depths are
+\(n_1-\ell,n_2-j\). The new observation is recovered from \(Z\) with bounded ambiguity using the
+\emph{original} time bin before subtraction. The product-cell constant is
+\(C_q=C2^{-c\ell-bj}/b_{iq}\ge1\). Adding the gain from recovering \(Q\) to \eqref{eq:15} and
+using
+\[
+            \log(b_i/b_{iq})-\log C_q=c\ell+bj+\log b_i-\log C
+\]
+gives, inside piece \(i\),
+\[
+        I(R;Z\mid J=i)\ge A(n_1-\ell)+B'(n_2-j)+c\ell+bj+\log b_i-o(L).
+\]
+Together with the coarse contribution, before the averaged logarithmic errors this exceeds
+\[
+          A n_1+B'n_2+\gamma L+(\beta-A)(\ell-p)
+                \ \ge\ A n_1+B'n_2+\gamma L.                             \tag{18}\label{eq:18}
+\]
+Here \(c-\alpha=\beta\) and \(\beta\ge A_0>A\). For the remainder use \eqref{eq:15} with
+\(C/(1-\theta)\). Its weighted logarithmic loss is \(o(L)\). It follows from
+\eqref{eq:17}--\eqref{eq:18} that \(\theta\to0\) for fixed \(\gamma\) on a realizing sequence.
+Let \(\gamma\downarrow0\) sufficiently slowly. The normalized remainder now satisfies
+\eqref{eq:14}. The remainder has mass \(1-o(1)\), so Section~5.1 and the event inequality of
+Section~2 contradict \(d_*<0\). This proves \eqref{eq:13}.
+
+\subsection{Producing the two blocks}
+
+For \(m=2\) and \(t\le2\) take \(U\) equal to the whole input and \(c=t\) (the zero case is immediate).
+
+For \(m=2,\ t>2\) the following direct variant is needed. In the two-row proof use \emph{one}
+depth \(n_1=N\), the isotropic bound with exponent \(t\), and target \(G_s(t)\). Use the box
+bound \eqref{eq:14} with \(B\) absent, \(\alpha=1,\ \beta=t-1\). In particular \(\beta\ge
+G_s(t)\). Under this bound the projected row has exponent two by the marginal tests of
+Section~5.1, and there are additional full-depth tests for \(\mu|_Q\) for every depth-\(i\)
+input cell \(Q\). Inside \(Q\), cap the rectangle widths at \(R=2^{-i}\) in the common frame, up
+to bounded factors. The mass bound becomes
+\[
+                2^{o(N)}\min(w,R)\min(r,R)^{t-1}
+                     \le 2^{o(N)} wr R^{t-2}.
+\]
+Thus \eqref{eq:11} gives conditional exponent \(t-2\) for \(R_1\) given \(V\). Indeed fixing
+\(V,[R_1]_i\) leaves boundedly many depth-\(i\) cells for \(R_0\), and the same denominator
+argument applies. The gains are \(1+H_s(t-2)\). Section~5.2 applies verbatim with single-block
+exponent \(c=t\), target \(A_0=G_s(t)\) and \(\alpha+\beta=t\). The translation argument uses
+only \(t\le4\), and \eqref{eq:18} uses only \(\beta\ge A_0\). This supplies the entire two-row
+result.
+
+For \(m>2\) write the transpose of the original matrix as a \(2\times m\) input to Lemma~2. Thus
+random combinations of the original rows are random \emph{columns} in that lemma.
+
+\begin{itemize}
+\item If \(t\le 2\), project to two rows. Formula \eqref{eq:3} retains \(t\), and the
+simultaneous tests following \eqref{eq:8} and \eqref{eq:7} give exponent \(t\) after discarding
+\(o(1)\) mass. The two-row observation is recovered by taking linear combinations of ordinates.
+\item If \(t\ge m+1\), one random row has exponent \(P_{m,1}(t)=2\). Use the marginal tests at
+every depth and \eqref{eq:8} at full depth in every original input cell. Retain a fixed
+projection and a restriction of mass \(1-o(1)\) as in Section~5.1, including the lower
+denominator cutoff at \(2^{-2N-o(N)}\). Complete this projection to a well-conditioned basis of
+rows by choosing its coefficients in a small box around the first basis vector and keeping rows
+\(2,\ldots,m\). Then the latter rows have conditional exponent \(t-2\) in every surviving
+projected cell, by \eqref{eq:8} and bounded ambiguity of the original depth-\(i\) cell given
+their depth-\(i\) values and the projected cell. The chain rule gives \(1+G_s(t-2)=G_s(t)\).
+\item Suppose \(2<t<m+1\). Choose an invertible random row change in a small product
+neighborhood of the identity, with first two rows \(U\) and last \(m-2\) rows \(B\). Set
+\(b=t-2\). We have
+\[
+                   P_{m,2}(t)\ge2,\qquad P_{m,m-2}(t)\ge b.
+\]
+For the second inequality use \(b\le m-2\) if \(t\le m\), and \(t-m\le1\le m-2\) otherwise. For
+\(i\ge j\), fix an original cell at depth \(j\) and apply \eqref{eq:7} to the \(U\)-projection
+on the rescaled cell at depth \(i-j\). With the original mass the bound is
+\[
+                2^{o(N)}2^{-tj-2(i-j)}=2^{o(N)}2^{-2i-bj}.
+\]
+For \(j>i\), restrict to an original depth-\(i\) cell and project to \(B\), obtaining
+\(2^{o(N)}2^{-ti-b(j-i)}\), the same expression. The exceptional masses sum over all cells with
+their original weights and over \(O(N^2)\) depth pairs, using the short-depth convention after
+\eqref{eq:8}. A fixed change of basis and a restriction of mass \(1-o(1)\) work at once. Each
+requested product cell intersects only boundedly many original cells at the smaller of the two
+depths, by the uniformly bounded inverse. Every contributing cell has a surviving witness for
+the corresponding bound. This gives \eqref{eq:12} with \(n_1=n_2=N\), so \eqref{eq:13} yields
+\(1+G_s(b)\).
+\end{itemize}
+
+These cases prove the line step. The block with its own depth in \eqref{eq:12} is important. If
+one conditioned immediately on both of the first two rows at full resolution, the remaining
+conditional exponent could be too small.
+
+\section{Removing a base coordinate below the slicing threshold}
+
+With the case \(k=1\) established, we prove \eqref{eq:2} in order of increasing \(k\), for all
+\(m\). In this section assume \(k\ge2\) and \(0<s\le k-1\). If \(t\le m\) the gain is zero.
+Otherwise use \(u=t-m>0\) locally in this section. The required gain is exactly
+\(D_{m,k-1}(s,u)\).
+
+\subsection{Choosing the coordinate}
+
+After an orthogonal change of base coordinates write \(X=(X',X_k)\), \(M=(B,c)\), where
+\(c\in\mathbb R^m\) multiplies \(X_k\). We can arrange that the conditional \(X'\)-laws have
+exponent \(s\) through depth \(N\) after discarding \(o(1)\) joint mass. To check this, choose a
+random orthogonal projection onto \(k-1\) coordinates. For \(x\ne y\) the probability of
+projected distance at most \(r\) is \(O(\min(1,(r/|x-y|)^{k-1}))\) by spherical caps.
+Integrating in two independent marks given \(M\) and summing dyadic shells gives expected
+collision mass \(O((1+N)K_N r^s)\) for \(r\ge2^{-N}\), where \(K_N\) is the common mark
+constant. Markov at each depth with an additional factor \((1+N)^4\) and a union bound give the
+assertion for one projection. Delete inputs with less than half their marks left, then
+normalize. The joint loss is still \(o(1)\), the matrix bound persists up to a constant, and
+every retained conditional mark law satisfies both the original and projected upper bounds. This
+reduction is permitted by Section~2. We use the resulting law below.
+
+\subsection{Selecting the scale together with the column}
+
+Let \(d_*\) be the infimum of lower limits of \(I(M;Y_N)/N\) for the original parameters in
+\eqref{eq:2}. The translation argument of \eqref{eq:15}, now with \(m(k+1)\) coefficients and
+one depth, gives the lower bound \(q d_*-\log C-o(N)\) at any \(q\le N\) with parameter constant
+\(C\) and subpower mark constant. As in Section~5.2, take a sequence attaining this infimum and
+apply Section~6.1 to that sequence. The retained laws still attain the infimum by the event
+inequality of Section~2. Suppose \(d_*<D_{m,k-1}(s,u)\). By continuity in \(u\) choose
+\(0<u'<u\) with
+\[
+                         g=D_{m,k-1}(s,u')>d_* .
+\]
+We partition the input, keeping the unnormalized remaining law \(\nu\). While its mass is at
+least \(1/N\), select a dyadic full-matrix cube \(Q\) of some depth \(0\le q\le N\) and a
+full-mesh column value \(v_0\) maximizing
+\[
+                    2^{u'q}\nu\{M\in Q,\ [c]_N=v_0\}.                    \tag{19}\label{eq:19}
+\]
+Remove that intersection as a piece. Only finitely many choices have positive mass. This is a
+selection based only on the matrix.
+
+The depth-zero choice shows the maximum is at least \(c_1 N^{-1}2^{-mN}\), since there are
+boundedly many depth-zero cubes and \(O(2^{mN})\) column cells. Conversely, by the original
+exponent \(t\), it is at most \(2^{o(N)}2^{-(t-u')q}\). Hence every selected depth satisfies
+\[
+           q\le \left(\frac m{m+u-u'}+o(1)\right)N\le (1-c_2)N              \tag{20}\label{eq:20}
+\]
+for a fixed \(c_2>0\) and all large \(N\).
+
+Inside the piece, after normalizing, a depth-\(i\) descendant of \(Q\) has probability at most
+\(2^{-u'(i-q)}\) for all \(q\le i\le N\). Indeed test that descendant with the \emph{same}
+full-mesh column in \eqref{eq:19} against the law just before removing the piece. Since
+\([c]_N\) is fixed, a depth-\(i\) cell for \(B\) determines the corresponding full-matrix cell.
+If \(B_Q\) denotes its depth-\(q\) corner, the rescaled matrix \(2^q(B-B_Q)\) therefore has
+exponent \(u'\) to depth \(N-q\) with constant one.
+
+The observation in the piece gives, up to bounded ambiguity, the depth-\((N-q)\) observation of
+this rescaled matrix at \(X'\). Use the original mark bin to subtract
+\[
+                    B_Q w(X')+v_0X_k
+\]
+from the original ordinate and then dilate by \(2^q\). The error is \(O(2^{q-N})\). Conditional
+marks \(X'\) given the rescaled matrix are mixtures of the retained kernels. Induction at
+\(k-1\) now gives \((N-q)g-o(N)\) bits in the piece, uniformly by \eqref{eq:20}.
+
+For example, a column could encode the first two dyadic digits of every other coefficient.
+Conditioning on the column alone then freezes those digits. In \eqref{eq:19} a jump of depth
+that loses no fiber mass strictly increases the quantity being maximized. This is the reason to
+make the cut inside each fiber.
+
+Let \(J\) record the piece and \(F\) its depth, with a distinct remainder symbol. As in
+\eqref{eq:17}, the label term given a depth \(q\) pays \(q d_*\) up to the normalization cost of
+that depth class and \(o(N)\). Indeed \(J\) determines \([M]_q\), whose own depth-\(q\)
+observation can be read to bounded ambiguity from \(Y_N\). The class normalization costs average
+to at most \(H(F)+o(N)=o(N)\). The remainder has mass below \(1/N\). More explicitly the
+retained pieces give, up to \(o(N)\),
+\[
+ \sum_i \Pr(J=i)\,[q_i d_*+(N-q_i)g]
+ \ge (1-1/N)N\big(d_*+c_2(g-d_*)\big).
+\]
+Thus the original lower limit is at least \(d_*+c_2(g-d_*)\), a contradiction. This proves the
+coordinate reduction.
+
+The choice of \(u'<u\) is made \emph{before} taking the limit. At \(u'=u\), \eqref{eq:19} could
+select leaves and the proof would have no uniform positive fraction of the resolution left.
+Conditioning just on the column at the outset would give a terminal count with no bounds on its
+ancestors.
+
+\section{Slicing above the last integer threshold}
+
+Assume \(k\ge2\) and \(k-1<s\le k\). Set \(r=k-1,\ d=k+1,\ \sigma=s-r\). Write \(t=dj+u\) as in
+\eqref{eq:1}. In coordinates \(X=(x,y)\in\mathbb R\times\mathbb R^r\), a base line \(y=ax+z\)
+gives the restricted matrix
+\[
+          L_{a,z}(M)=\big(M(1,0,z)^\top,\ M(0,1,a)^\top\big)
+                \in\mathbb R^{m\times2}.
+\]
+By Lemma~2 the projected family has exponent
+\[
+                        t'=2j+\min(u,2)                                   \tag{21}\label{eq:21}
+\]
+in the averaged, trimmed sense, for bounded Lebesgue parameters \(a,z\). Here and below
+continuous parameters are used only to choose a finite experiment. We give details of the change
+of variables and of the conditioning needed to apply this assertion.
+
+For independent generic homogeneous columns, use a nonsingular top \(2\times2\) block \(C\) in a
+small fixed neighborhood of the identity. The full pair of columns can be written as
+\(\left(\begin{smallmatrix} I_2\\ {}[z\ a]\end{smallmatrix}\right)C\). The change from
+\((z,a,C)\) has Jacobian \(|\det C|^r\), bounded above and below there. A ball collision for
+\(L_{a,z}\) gives a ball collision, with fixed enlargement, after multiplication by \(C\).
+Integrating over this neighborhood proves the claimed transfer from Lemma~2, with the same
+argument at every depth. Bounded boxes other than the original box of columns in that lemma are
+covered by scaling. For \(z\) rounded to mesh \(2^{-N}\) the transfer still holds, since
+changing \(z\) anywhere in its mesh cell perturbs the matrix by \(O(2^{-N})\), absorbed into the
+test radii.
+
+\subsection{The distribution of the slice through a mark}
+Sample \(a\) uniformly in a fixed cube, and use the slice label
+\[
+                   Z_a=[y-ax]_N,\qquad \delta=2^{-N}.
+\]
+This label depends on the mark. There are \(O(\delta^{-r})\) possibilities for each \(a\). The
+following two collision estimates are for a fixed input \(M\), its conditional mark law
+\(\kappa\) of exponent \(s\) with constant \(K_N\), and two independent draws from that
+probability. For dyadic \(\delta\le R\le1\),
+\[
+ \mathbb E_a\int
+   \kappa\{X_2: Z_a(X_2)=Z_a(X_1),\ |x_2-x_1|\le R\}\,d\kappa(X_1)
+               \lesssim (1+N)K_N\delta^r R^\sigma .                       \tag{22}\label{eq:22}
+\]
+Indeed the label equality implies \(|y_2-y_1|\lesssim |x_2-x_1|+\delta\). For
+\(|x_2-x_1|\le\delta\) use the mark bound on an \(O(\delta)\)-ball. At \(|x_2-x_1|\asymp
+h\ge\delta\) the probability over \(a\) is at most \(O((\delta/h)^r)\) by independence of its
+coordinates, and only marks in an \(O(h)\)-ball can participate. Sum \(K_N\delta^r h^{s-r}\).
+For the estimate without any \(x\)-test take \(R\) to be a fixed chart-sized bound, giving
+\(O((1+N)K_N\delta^r)\).
+
+\subsection{Conditioning on the slice label}
+Here is an explicit simultaneous trimming argument. Fix small \(\eta>0\). Lemma~2 at all depths
+(using trivial estimates at the short ones) gives an exceptional set of triples \((M,a,z)\) on
+which some depth-\(i\) projected cell containing \(L_{a,z}(M)\) has original \(\mu\)-mass
+\(>2^{\eta N}2^{-t'i}\), for \(\mu\) the original matrix law. Its mass under \(\mu\,da\) times
+the grid measure giving each allowed \(z\) mass \(\delta^r\) is \(O_\eta(2^{-c_\eta N})\). The
+subpower parameter constant is absorbed by first using a smaller loss. One can include a fixed
+enlargement of all cells in this assertion.
+
+Choose \(0<\zeta<c_\eta/4\). Discard events where the conditional probability of \(Z_a=z\) given
+\(M,a\) exceeds \(2^{\zeta N}\delta^r\). This costs \(o(1)\) by \eqref{eq:22} without the
+\(x\)-test. We can now discard the exceptional triples above at cost \(o(1)\) since their
+probability is bounded by \(O_\eta(2^{-(c_\eta-\zeta)N})\) after the first deletion. Also
+discard events where the mass in \eqref{eq:22} for some \(R\) exceeds \(2^{\zeta N}\delta^r
+R^\sigma\). These cost \(o(1)\) by \eqref{eq:22}, Markov and summation over depths. Choose \(a\)
+with total loss \(o(1)\).
+
+For this \(a\), delete every remaining \((M,z)\)-fiber whose retained conditional mass given
+\(M\) is less than \(2^{-\zeta N}\delta^r\). Then delete every remaining \(z\) whose retained
+total mass is less than the same threshold. Each operation costs \(O(2^{-\zeta N})\) by counting
+labels. In the normalized retained law at any surviving \(z\),
+
+\begin{itemize}
+\item the \(x\)-law given \(M,z\) has exponent \(\sigma\) with constant \(O(2^{2\zeta N})\),
+using a surviving witness for each occupied \(x\)-cell in \eqref{eq:22},
+\item the law of \(L_{a,z}(M)\) has exponent \(t'\) with constant \(O(2^{(\eta+2\zeta)N})\), by
+the original projected cell bounds and the upper and lower label weights.
+\end{itemize}
+
+Indeed, for a projected cell \(V\) at depth \(i\) with a surviving witness, the retained joint
+mass of \(z\) and \(L_{a,z}(M)\in V\) is bounded by
+\[
+ 2^{\zeta N}\delta^r\,\mu\{M:L_{a,z}(M)\in V\}
+ \le 2^{(\zeta+\eta)N}\delta^r 2^{-t'i}.
+\]
+Dividing by the retained mass of \(z\) proves the second bound. For the first bound the
+denominator is instead the retained mass of \(z\) given \(M\).
+
+Let \(\eta\) and then the associated \(\zeta\) tend to zero sufficiently slowly along the
+sequence. This produces subpower constants uniformly in all surviving labels. In particular no
+regularity of the family of marks as a function of \(M\) is required.
+
+For fixed \(a\) the label \(Z_a\) is recoverable from \(Y_N\) with bounded ambiguity. Thus on
+the retained experiment \(I(M;Y_N)\ge I(M;Y_N\mid Z_a)-O(1)\). Inside a label, \(Y_N\) gives the
+line observation on \(L_{a,z}(M)\) at \(x\) to bounded ambiguity because \(y=ax+z+O(\delta)\).
+Section~5 and mixing of the conditional mark laws now give
+\[
+                 I(M;Y_N)\ge N G_\sigma(t')-o(N)
+                               =N\{j+H_\sigma(u)\}-o(N).
+\]
+The equality uses \(H_\sigma(\min(u,2))=H_\sigma(u)\). The joint trimming costs \(o(N)\) as in
+Section~2. Together with Section~6 this proves \eqref{eq:2} for every \(k,m\).
+
+\section{From finite experiments to arbitrary sets}
+
+Since the observation records the base point and a mark cell has conditional mass at most
+\(2^{-sN+o(N)}\),
+\[
+ H(Y_N)\ge I(M;Y_N)+H([X]_N\mid M)
+             \ge N F(s,t;n,k)-o(N).
+\]
+To pass to Hausdorff dimension we must find a single depth of an arbitrary cover that captures
+enough planes and enough marks on each of them.
+
+For any bounded set \(S\) let \(\mathcal C^v(S)\) be the infimum of sums of \(v\)-powers of side
+lengths over countable dyadic covers of depths at least zero. This is countably subadditive and
+positive if \(\dim S>v>0\). If it is at least \(c>0\), then at any finite depth \(N\) there is a
+finite probability on actual points of \(S\) with exponent \(v\) and constant \(1/c\) through
+that depth. In the finite dyadic forest put each side length to the power \(v\) as capacity,
+ignoring unoccupied vertices. Assign to an occupied leaf its capacity and to an internal vertex
+the minimum of its capacity and the sum of child assignments. The root sum is the minimum cost
+of a truncated cover and is at least \(c\). Distribute that mass down the tree respecting child
+assignments, choose witnesses in the leaves and normalize. This uses no measurability of \(S\).
+
+Take \(s'<s,\ t'<t\) positive. Use countably many bounded graph charts, choosing the \(k\) base
+coordinates by a nonsingular minor. The graph parameters have locally bi-Lipschitz coordinates
+on the affine Grassmannian, and projection of the graph onto its base is bi-Lipschitz on
+bounded-slope charts. Exhaust the base by bounded windows. For each plane some window has a mark
+set of dimension \(>s'\), with positive \(\mathcal C^{s'}\). By countable stability, splitting
+also by lower bounds \(1/i\) on that content, some fixed chart and window give uniform content
+\(c>0\) on a family with dimension \(>t'\), hence parameter content \(c'>0\).
+
+Cover the relevant part of \(E\) by dyadic cubes of depths \(N\ge N_0\ge1\), with depth families
+\(\mathcal E_N\). On each plane, for some depth \(N\) the marks covered at that depth have
+content at least \(c/(4N^2)\), by subadditivity. The families of planes good at the respective
+depths cover the chosen family, so for some \(N\) the corresponding parameter content is at
+least \(c'/(4N^2)\). Use the finite forest at this depth first on these parameters, then on
+their respective marks at this depth. The constants are polynomial in \(N\) and every output
+belongs to a cover cell of that depth. Consequently
+\[
+                        \#\mathcal E_N\ge 2^{NF(s',t';n,k)-o(N)} .
+\]
+The error is uniform for the fixed constants and exponents as \(N_0\to\infty\). Thus every such
+cover has cost at least one in each dimension smaller than \(F(s',t';n,k)\) for sufficiently
+large \(N_0\). Balls can be covered by boundedly many comparable dyadic cubes. Let \(s',t'\)
+tend up to \(s,t\). The index is continuous in \(t\) and left continuous in \(s\), including
+integer \(s\) by the convention in \eqref{eq:1}. The case \(t=0\) follows from one plane.
+
+For \(s=0\) with nonempty hits, in a bounded chart and a bounded window for the hits every plane
+is determined by its slope matrix and one hit. The parameter set is contained in the Lipschitz
+image of a product of \(E\) with a bounded \(mk\)-dimensional cube. Covering the latter at the
+side length of each covering cube of \(E\) gives \(\dim\mathcal P\le\dim E+mk\), as required.
+Taking the countable union over charts and windows proves the assertion.
+
+\section{Compact equality examples}
+
+We specify common covering scales for the parameter set and the trace. The planar construction
+uses rational times, following Wolff. See Zhang \cite[Section~2]{Zhang} and the discussion of
+sharpness in Ren and Wang \cite{RW}.
+
+\subsection{The planar construction}
+First take the planar pair \((\sigma,v)\), \(0<\sigma\le1,\ 0\le v\le2\). We construct a compact
+family of rows of dimension \(v\) and a common compact time set of dimension \(\sigma\) whose
+trace has covering number \(\lesssim P_i^{\sigma+H_\sigma(v)}\) at common radii
+\(P_i^{-1}\to0\). For \(v=0\) take a fixed row and a separated Cantor set of dimension
+\(\sigma\), or the interval for \(\sigma=1\). For \(v>0\) choose \(P_i\) increasing so rapidly
+that \(\log P_{i-1}=o(\log P_i)\). If \(v/2<1\), construct the endpoint set \(C\) as follows. In
+the middle half of each parent interval of radius \(R=P_{i-1}^{-1}\) keep children of radius
+\(P_i^{-1}\) centered at all grid points of step \(1/M_i,\ M_i=\lfloor P_i^{v/2}\rfloor\). Start
+with \([0,1]\). Construct the time set \(T_1\) for \(\sigma<1\) in the same way with reduced
+fractions of denominator at most \(Q_i=\lfloor P_i^{\sigma/2}\rfloor\). Use \(C=[0,1]\) if
+\(v=2\) and \(T_1=[0,1]\) if \(\sigma=1\).
+
+An interval of length \(l\) in \([0,1]\) contains \(l Q^2/(2\zeta(2))+O(Q\log(2Q))\) reduced
+fractions of denominator at most \(Q\), by summing \(\sum_{a\le Q}\mu_{\rm Mob}(a)\sum_{b\le
+Q/a}(lb+O(1))\). Gaps are at least \(Q^{-2}\). For exponent \(e\in(0,1)\) either construction
+thus has \(\asymp RP_i^e\) children per parent with separation \(\gtrsim P_i^{-e}\) on taking
+\(P_i\) large enough, and \(O(P_i^e)\) children globally. With equal splitting, a level mass is
+at most \(P_i^{-e+o(1)}\). At lengths between \(P_i^{-1}\) and the gap use this bound and
+bounded overlap. Above the gap up to \(R\) use \(O(l/R)\) times a parent mass. For every
+\(0<e'<e\) the parent mass is \(O(R^{e'})\), and \((l/R)R^{e'}\le l^{e'}\). Thus the limiting
+probability has every ball exponent below \(e\). The simultaneous upper covers give equality of
+dimensions, also for finite independent products.
+
+For \(v>0\) let both endpoints \(a,b'\) vary independently in \(C\) and use ordinates
+\((1-x)a+xb'\), \(x\in T_1\). The endpoint-to-coefficient map is invertible. If both exponents
+are below one, at a level time center \(p/q\) the ordinate is within \(O(P_i^{-1})\) of
+\[
+                         \frac{(q-p)l+p l'}{q M_i}
+\]
+for grid integers \(l,l'\). Counting endpoint pairs, integer numerators and ambient cells gives
+three bounds at this time. Together they give
+\[
+ \#\{\text{ordinate cells}\}\lesssim \min\{M_i^2,qM_i,P_i\}
+ \le P_i^{\min\{v,(\sigma+v)/2,1\}}.
+\]
+When \(v=2\) the ambient count suffices. When \(\sigma=1\) the pair and ambient counts give
+\(H_1(v)=\min(v,1)\) on each time interval. This proves the planar assertion.
+
+\subsection{The coefficient matrices}
+For the full construction use base variables \((x,z,w)\) of dimensions \(1,h-1,b\), and mark all
+points with \(x\in T_1,\ z\in[0,1]^{h-1},\ w=0\). If \(t\le mb\), take a compact \(T_1\) of
+dimension \(\sigma\) with covering exponent \(\sigma\) and take the graph matrices zero except
+for an arbitrary compact \(t\)-dimensional family in the \(w\)-columns. The trace is then the
+common mark set embedded in a fixed base plane. It has dimension \(s\), and the family has
+dimension \(t\), as required.
+
+Now suppose \(t>mb\) and choose \(0<u\le h+1\). Allow all \(mb\) entries in the \(w\)-columns to
+range over intervals. On the remaining \(h+1\) columns (including the intercept) let \(j\) whole
+rows range freely over cubes. In the next row use the planar recipe of dimension \(v=u\) when
+\(u\le2\), with zero \(z\)-coefficients. For \(2<u\le h+1\) use two free planar coefficients and
+a compact \((u-2)\)-dimensional family of \(z\)-coefficients, with a time set of dimension
+\(\sigma\) and covering number \(O(P_i^\sigma)\) at scale \(P_i^{-1}\). All other entries are
+zero. For auxiliary real dimensions in cubes one may take whole intervals and one separated
+two-map Cantor set of the remaining fractional dimension, with contraction \(2^{-1/e}\) for
+fraction \(e\in(0,1)\). Its equal cylinder weights and uniform separation give ball bounds and
+covering counts of that exponent.
+
+The matrix family has dimension \(mb+(h+1)j+u=t\) by product lower bounds and simultaneous
+covers. Every graph carries marks of dimension \(s\). Take \(E\) to be the entire compact trace.
+The \(j\) free ordinates cost at most \(O(P_i^j)\) cells per base cell. The last active ordinate
+costs the planar bound, or \(O(P_i)\) when \(u>2\). Together with the \(z\)-cube this gives
+\(\dim E\le s+j+H_\sigma(u)\). Section~8 proves equality.
+
+At \(s=0\) take a compact set of intercepts of dimension \((t-km)_+\) at base zero and
+independent slope matrices of dimension \(\min(t,km)\). The set of hits at base zero is compact
+and has the stated dimension. This proves Theorem~\ref{thm}.
+
+\section*{Scope of the finite checks}
+The accompanying Python program compares the recursive exponents with
+\eqref{eq:1} on rational grids. It checks the algebra of the matrix
+projection bounds, weighted Loomis--Whitney inequalities on finite arrays,
+and examples of the two depth orders in Section~5. Further tests cover
+the cancellation of normalization factors, descendants of the selected
+cubes in \eqref{eq:19}, collision counts for planar grids, and conditional
+masses after restricting the slice labels. It also tests information
+identities on finite laws, dyadic covering minima and rational-time
+counts. The uniform projection estimates, the choice of restrictions
+for arbitrary laws and the passage to Hausdorff dimension are proved
+analytically. No part of the proof relies on a numerical test.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{CS}
+M. Cs\"ornyei and D. M. Stull, \emph{Hyperplane incidences and distance sets in higher dimensions}, \arxiv{2609.38742}.
+\bibitem{Gan}
+S. Gan, \emph{Exceptional set estimate in prime fields: dimension two implies higher dimensions}, Discrete Analysis \textbf{2025}, Paper No.~19, 55 pp. \href{https://doi.org/10.19086/da.144860}{doi:10.19086/da.144860}.
+\bibitem{Hera}
+K. H\'era, \emph{Hausdorff dimension of Furstenberg-type sets associated to families of affine subspaces}, Ann. Acad. Sci. Fenn. Math. \textbf{44} (2019), 903--923. \href{https://doi.org/10.5186/aasfm.2019.4469}{doi:10.5186/aasfm.2019.4469}.
+\bibitem{Nie}
+P. Nie, \emph{Hyperplane Furstenberg sets in higher dimensions}, \arxiv{2611.03504}.
+\bibitem{PW}
+Q. Peng and P. Wu, \emph{Sharp affine-line Furstenberg bounds in all dimensions}, 2026. \href{https://doi.org/10.5281/zenodo.25681200}{doi:10.5281/zenodo.25681200}.
+\bibitem{RW}
+K. Ren and H. Wang, \emph{Furstenberg sets estimate in the plane}, \arxiv{2308.08819}.
+\bibitem{WZ}
+H. Wang and J. Zahl, \emph{Volume estimates for unions of convex sets, and the Kakeya set conjecture in three dimensions}, \arxiv{2502.17655}.
+\bibitem{Zahl}
+J. Zahl, \emph{Unions of lines in $\mathbb R^n$}, \arxiv{2208.02913}.
+\bibitem{Zhang}
+R. Zhang, \emph{On configurations where the Loomis--Whitney inequality is nearly sharp and applications to the Furstenberg set problem}, \arxiv{1309.2372}.
+\end{thebibliography}
+\end{document}

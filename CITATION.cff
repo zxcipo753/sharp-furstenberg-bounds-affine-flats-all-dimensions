@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript when using the results or the accompanying finite checks."
+type: software
+title: "Sharp Furstenberg bounds for affine flats in all dimensions"
+version: 1.0.0
+date-released: 2026-12-27
+authors:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+  - family-names: Wu
+    given-names: Peiwei
+preferred-citation:
+  type: unpublished
+  title: "Sharp Furstenberg bounds for affine flats in all dimensions"
+  authors:
+    - family-names: Peng
+      given-names: Qian
+      email: qianpeng@student.unimelb.edu.au
+    - family-names: Wu
+      given-names: Peiwei
+  year: 2026
+  month: 12
+keywords:
+  - Furstenberg sets
+  - Hausdorff dimension
+  - affine Grassmannians
+  - geometric measure theory
+  - mutual information
