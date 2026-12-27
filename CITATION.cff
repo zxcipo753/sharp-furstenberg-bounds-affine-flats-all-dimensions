@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "Please cite the manuscript when using the results or the accompanying finite checks."
+message: "Please cite the manuscript when using the results or the accompanying Lean proofs and finite checks."
 type: software
 title: "Sharp Furstenberg bounds for affine flats in all dimensions"
-version: 1.0.0
+version: 1.1.0
 date-released: 2026-12-27
 authors:
   - family-names: Peng
@@ -27,3 +27,4 @@ keywords:
   - affine Grassmannians
   - geometric measure theory
   - mutual information
+  - Lean 4

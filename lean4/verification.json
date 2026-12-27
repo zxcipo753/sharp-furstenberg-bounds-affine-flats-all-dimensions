@@ -1,0 +1,1545 @@
+{
+  "title": "Sharp Furstenberg bounds for affine flats in all dimensions",
+  "authors": [
+    "Qian Peng",
+    "Peiwei Wu"
+  ],
+  "byline": "Qian Peng and Peiwei Wu",
+  "corresponding_author": "Qian Peng <qianpeng@student.unimelb.edu.au>",
+  "paper": 112,
+  "task": "L242",
+  "paper_complete": false,
+  "scope": "SCOPE.md",
+  "manuscript_sha256": {
+    "CITATION.cff": "bd9df63d9b8620aea955307a8d8546ca7253cdb9c8ace2f8dc37427ea73037cf",
+    "README.md": "1c04f750afeb507bdcb91a757e930f7c45de99e0aa44b385d8aaff8acf07f312",
+    "main.pdf": "aa08eb9cb8fd9d0136cb423fa041ae5aa2d4525133d1d61de954ce9eceb8ff46",
+    "main.tex": "c65c2ae0eaa54625722a2221b73d8a036f666c72180e2be3e3e324e6f73877b6",
+    "verify.py": "ed037d851993cf9a03477295349d305d069a1ee373b2725dbae143c39a4bd0b9"
+  },
+  "source_before_after_equal": true,
+  "theorem_coverage": {
+    "Theorem_1_general_lower_bound": false,
+    "Theorem_1_all_compact_examples": false,
+    "full_affine_Grassmannian_metric_transfer": false,
+    "graph_chart_lower_bound": "max(s,s+dimH(P)-km) for s>0, and max(0,dimH(P)-km) for nonempty hits",
+    "sharp_lower_cases": [
+      "zero gain",
+      "s=0 in a graph chart",
+      "full parameter dimension in a graph chart"
+    ],
+    "graph_chart_compact_witnesses": [
+      "s=0",
+      "t<=mb",
+      "0<u<=sigma",
+      "2-sigma<=u<=h+1"
+    ],
+    "unproved_compact_branch": "sigma<u<2-sigma",
+    "planes_in_R4": "complete index table and both example values, general minimality remains open",
+    "Lemma_1": false,
+    "Lemma_2": false,
+    "Lemma_3": false,
+    "equation_2": false,
+    "equation_22": "finite weighted marks, continuous slopes, stated ball hypotheses"
+  },
+  "scope_summary": "Unconditional graph-chart incidence bound and sharp full-family and zero-hit-dimension bounds, zero gain, compact examples on both outer branches, the full index, weighted covers, column selection and continuous slice collisions. The general fractional lower bound, middle-branch sharpness and Grassmannian comparison are incomplete.",
+  "lean": {
+    "githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "version": "4.35.0"
+  },
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "exporter": {
+    "name": "lean4export",
+    "version": "3.1.0"
+  },
+  "tools_sha256": {
+    "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+    "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+    "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+    "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+    "leanchecker-paranoid": "ca74d1e9a856149ed05acb600d8931a574dd9f465745beeaf93e3de7b7cbe274",
+    "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+  },
+  "host": "linux-x86_64",
+  "hostname": "5193a3722847",
+  "threads": 6,
+  "gates_passed": 4,
+  "gates_total": 4,
+  "gates": {
+    "1_clean_build_and_axioms": "pass",
+    "2_leanchecker": "pass",
+    "3_lean4export_xz_roundtrip": "pass",
+    "4_nanoda_bin": "pass"
+  },
+  "additional_check": "leanchecker-paranoid --from-export passed",
+  "warnings": 0,
+  "errors": 0,
+  "modules": [
+    "KFlats",
+    "KFlats.Bounds",
+    "KFlats.Cantor",
+    "KFlats.CantorProduct",
+    "KFlats.Collisions",
+    "KFlats.Compact",
+    "KFlats.Equality",
+    "KFlats.Examples",
+    "KFlats.Fibers",
+    "KFlats.Geometry",
+    "KFlats.Graphs",
+    "KFlats.Grid",
+    "KFlats.Incidence",
+    "KFlats.Index",
+    "KFlats.Information",
+    "KFlats.Narrow",
+    "KFlats.Powers",
+    "KFlats.Product",
+    "KFlats.Projection",
+    "KFlats.Restriction",
+    "KFlats.Selection",
+    "KFlats.Sharp",
+    "KFlats.Slicing",
+    "KFlats.Small",
+    "KFlats.Weighted"
+  ],
+  "root_counts": {
+    "theorem": 107,
+    "def": 30,
+    "abbrev": 4
+  },
+  "export_roots": 141,
+  "declarations_by_kind": {
+    "types": 874,
+    "ctors": 962,
+    "recs": 876,
+    "def": 7894,
+    "thm": 26812,
+    "axiom": 3,
+    "quot": 4,
+    "opaque": 33
+  },
+  "nanoda_declarations": 37458,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "project_axioms": 0,
+  "project_opaques": 0,
+  "project_unsafe": 0,
+  "export_sha256": "75c22b4e09f57ffdaf454b7ae770b87e78cf7866e9536836fe62b009ffc60ab0",
+  "export_bytes": 214678173,
+  "compressed_sha256": "77a0bb0c6792f6eb75fe79684338fa7dd4e8dd468a65d5afb3a95ec51a00bb6a",
+  "raw_export_removed": true,
+  "compressed_bytes": 27231420,
+  "custom_structures": 0,
+  "custom_classes": 0,
+  "verifier": "pass locally and on CPU10, identical finite checks only",
+  "declarations": {
+    "KFlats.incidenceBound": {
+      "file": "KFlats/Bounds.lean",
+      "line": 12,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.fullParameter": {
+      "file": "KFlats/Bounds.lean",
+      "line": 37,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.indexFull": {
+      "file": "KFlats/Bounds.lean",
+      "line": 48,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.sharpFull": {
+      "file": "KFlats/Bounds.lean",
+      "line": 57,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.productExact": {
+      "file": "KFlats/Bounds.lean",
+      "line": 66,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.cantorCompact": {
+      "file": "KFlats/Cantor.lean",
+      "line": 12,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.cantorBounds": {
+      "file": "KFlats/Cantor.lean",
+      "line": 22,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.binaryRange": {
+      "file": "KFlats/Cantor.lean",
+      "line": 32,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.cylinderBound": {
+      "file": "KFlats/Cantor.lean",
+      "line": 67,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.cylinderGap": {
+      "file": "KFlats/Cantor.lean",
+      "line": 81,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.cantorDimension": {
+      "file": "KFlats/Cantor.lean",
+      "line": 100,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.cantorCost": {
+      "file": "KFlats/CantorProduct.lean",
+      "line": 10,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.cantorProduct": {
+      "file": "KFlats/CantorProduct.lean",
+      "line": 88,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.universalFactor": {
+      "file": "KFlats/CantorProduct.lean",
+      "line": 133,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.label": {
+      "file": "KFlats/Collisions.lean",
+      "line": 13,
+      "kind": "def",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.collisions": {
+      "file": "KFlats/Collisions.lean",
+      "line": 16,
+      "kind": "def",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.measurableCollisions": {
+      "file": "KFlats/Collisions.lean",
+      "line": 19,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.labelError": {
+      "file": "KFlats/Collisions.lean",
+      "line": 26,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.localize": {
+      "file": "KFlats/Collisions.lean",
+      "line": 42,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.shellVolume": {
+      "file": "KFlats/Collisions.lean",
+      "line": 51,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.radius": {
+      "file": "KFlats/Collisions.lean",
+      "line": 69,
+      "kind": "def",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.radiusPos": {
+      "file": "KFlats/Collisions.lean",
+      "line": 71,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.energy": {
+      "file": "KFlats/Collisions.lean",
+      "line": 74,
+      "kind": "def",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.shellStep": {
+      "file": "KFlats/Collisions.lean",
+      "line": 77,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.localEnergy": {
+      "file": "KFlats/Collisions.lean",
+      "line": 125,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.integratedSlicePairs": {
+      "file": "KFlats/Collisions.lean",
+      "line": 151,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.compactProduct": {
+      "file": "KFlats/Compact.lean",
+      "line": 10,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.compactReal": {
+      "file": "KFlats/Compact.lean",
+      "line": 28,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.compactDimension": {
+      "file": "KFlats/Compact.lean",
+      "line": 43,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.fractionalTrace": {
+      "file": "KFlats/Compact.lean",
+      "line": 64,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.zeroEquality": {
+      "file": "KFlats/Equality.lean",
+      "line": 9,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.plateauEquality": {
+      "file": "KFlats/Equality.lean",
+      "line": 46,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.saturatedEquality": {
+      "file": "KFlats/Equality.lean",
+      "line": 60,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.embeddingDimension": {
+      "file": "KFlats/Examples.lean",
+      "line": 13,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.V": {
+      "file": "KFlats/Examples.lean",
+      "line": 24,
+      "kind": "abbrev",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.Active": {
+      "file": "KFlats/Examples.lean",
+      "line": 28,
+      "kind": "abbrev",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.assemble": {
+      "file": "KFlats/Examples.lean",
+      "line": 31,
+      "kind": "def",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.assemble_injective": {
+      "file": "KFlats/Examples.lean",
+      "line": 40,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.embed": {
+      "file": "KFlats/Examples.lean",
+      "line": 52,
+      "kind": "def",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.embed_injective": {
+      "file": "KFlats/Examples.lean",
+      "line": 55,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.compactTrace": {
+      "file": "KFlats/Examples.lean",
+      "line": 61,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.uniformFibers": {
+      "file": "KFlats/Fibers.lean",
+      "line": 11,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.fiberDimension": {
+      "file": "KFlats/Fibers.lean",
+      "line": 92,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.exceptionalTimes": {
+      "file": "KFlats/Geometry.lean",
+      "line": 8,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.longRecovery": {
+      "file": "KFlats/Geometry.lean",
+      "line": 26,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.normalizedObservation": {
+      "file": "KFlats/Geometry.lean",
+      "line": 54,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.flat": {
+      "file": "KFlats/Graphs.lean",
+      "line": 12,
+      "kind": "def",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.mem_flat": {
+      "file": "KFlats/Graphs.lean",
+      "line": 15,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.flatRank": {
+      "file": "KFlats/Graphs.lean",
+      "line": 19,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.flatInjective": {
+      "file": "KFlats/Graphs.lean",
+      "line": 30,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.markDimension": {
+      "file": "KFlats/Graphs.lean",
+      "line": 41,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.slopeRank": {
+      "file": "KFlats/Graphs.lean",
+      "line": 63,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.parallelBound": {
+      "file": "KFlats/Graphs.lean",
+      "line": 70,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.fullFamilyBound": {
+      "file": "KFlats/Graphs.lean",
+      "line": 84,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.numerators": {
+      "file": "KFlats/Grid.lean",
+      "line": 8,
+      "kind": "def",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.traceBins": {
+      "file": "KFlats/Grid.lean",
+      "line": 11,
+      "kind": "def",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.numeratorRange": {
+      "file": "KFlats/Grid.lean",
+      "line": 14,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.traceCount": {
+      "file": "KFlats/Grid.lean",
+      "line": 27,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.gridExponent": {
+      "file": "KFlats/Grid.lean",
+      "line": 41,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.fareyGap": {
+      "file": "KFlats/Grid.lean",
+      "line": 67,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.Lines": {
+      "file": "KFlats/Incidence.lean",
+      "line": 8,
+      "kind": "abbrev",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.observe": {
+      "file": "KFlats/Incidence.lean",
+      "line": 12,
+      "kind": "def",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.binDiameter": {
+      "file": "KFlats/Incidence.lean",
+      "line": 15,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.interpolate": {
+      "file": "KFlats/Incidence.lean",
+      "line": 22,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.separated": {
+      "file": "KFlats/Incidence.lean",
+      "line": 55,
+      "kind": "def",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.pairInjection": {
+      "file": "KFlats/Incidence.lean",
+      "line": 59,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.pairCount": {
+      "file": "KFlats/Incidence.lean",
+      "line": 81,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.rowGain": {
+      "file": "KFlats/Index.lean",
+      "line": 11,
+      "kind": "def",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.gain": {
+      "file": "KFlats/Index.lean",
+      "line": 12,
+      "kind": "def",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.blocks": {
+      "file": "KFlats/Index.lean",
+      "line": 14,
+      "kind": "def",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.projection": {
+      "file": "KFlats/Index.lean",
+      "line": 18,
+      "kind": "def",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.residual": {
+      "file": "KFlats/Index.lean",
+      "line": 20,
+      "kind": "def",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.D": {
+      "file": "KFlats/Index.lean",
+      "line": 23,
+      "kind": "def",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.index": {
+      "file": "KFlats/Index.lean",
+      "line": 26,
+      "kind": "def",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.blockValue": {
+      "file": "KFlats/Index.lean",
+      "line": 29,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.splitParameter": {
+      "file": "KFlats/Index.lean",
+      "line": 47,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.rowZero": {
+      "file": "KFlats/Index.lean",
+      "line": 61,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.rowFull": {
+      "file": "KFlats/Index.lean",
+      "line": 64,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.rowClip": {
+      "file": "KFlats/Index.lean",
+      "line": 68,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.projectionValue": {
+      "file": "KFlats/Index.lean",
+      "line": 74,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.projectionStep": {
+      "file": "KFlats/Index.lean",
+      "line": 79,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.gainValue": {
+      "file": "KFlats/Index.lean",
+      "line": 100,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.allocation": {
+      "file": "KFlats/Index.lean",
+      "line": 111,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.removeColumn": {
+      "file": "KFlats/Index.lean",
+      "line": 121,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.sliceIndex": {
+      "file": "KFlats/Index.lean",
+      "line": 131,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.mass": {
+      "file": "KFlats/Information.lean",
+      "line": 7,
+      "kind": "def",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.massSum": {
+      "file": "KFlats/Information.lean",
+      "line": 10,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.massPos": {
+      "file": "KFlats/Information.lean",
+      "line": 14,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.gibbsPoint": {
+      "file": "KFlats/Information.lean",
+      "line": 20,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.pairedEntropy": {
+      "file": "KFlats/Information.lean",
+      "line": 26,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.Sample": {
+      "file": "KFlats/Information.lean",
+      "line": 53,
+      "kind": "abbrev",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.twoWindowInfo": {
+      "file": "KFlats/Information.lean",
+      "line": 57,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.horizontal": {
+      "file": "KFlats/Narrow.lean",
+      "line": 15,
+      "kind": "def",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.verticalRank": {
+      "file": "KFlats/Narrow.lean",
+      "line": 18,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.narrowSlopes": {
+      "file": "KFlats/Narrow.lean",
+      "line": 27,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.pinnedNarrow": {
+      "file": "KFlats/Narrow.lean",
+      "line": 93,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.alpha": {
+      "file": "KFlats/Powers.lean",
+      "line": 5,
+      "kind": "def",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.beta": {
+      "file": "KFlats/Powers.lean",
+      "line": 6,
+      "kind": "def",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.betaBound": {
+      "file": "KFlats/Powers.lean",
+      "line": 8,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.globalWidth": {
+      "file": "KFlats/Powers.lean",
+      "line": 20,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.capWidth": {
+      "file": "KFlats/Powers.lean",
+      "line": 26,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.cellCancellation": {
+      "file": "KFlats/Powers.lean",
+      "line": 34,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.peelGain": {
+      "file": "KFlats/Powers.lean",
+      "line": 41,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.prismCost": {
+      "file": "KFlats/Product.lean",
+      "line": 16,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.productUpper": {
+      "file": "KFlats/Product.lean",
+      "line": 94,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.hitBound": {
+      "file": "KFlats/Product.lean",
+      "line": 139,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.probe": {
+      "file": "KFlats/Projection.lean",
+      "line": 11,
+      "kind": "def",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.probeShear": {
+      "file": "KFlats/Projection.lean",
+      "line": 14,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.projected": {
+      "file": "KFlats/Projection.lean",
+      "line": 19,
+      "kind": "def",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.secondMoment": {
+      "file": "KFlats/Projection.lean",
+      "line": 22,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.heavyCells": {
+      "file": "KFlats/Projection.lean",
+      "line": 34,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.selectProbe": {
+      "file": "KFlats/Projection.lean",
+      "line": 47,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.fiberBound": {
+      "file": "KFlats/Projection.lean",
+      "line": 69,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.liftPair": {
+      "file": "KFlats/Restriction.lean",
+      "line": 12,
+      "kind": "def",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.lineRestriction": {
+      "file": "KFlats/Restriction.lean",
+      "line": 18,
+      "kind": "def",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.homogeneousChart": {
+      "file": "KFlats/Restriction.lean",
+      "line": 21,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.collisionTransfer": {
+      "file": "KFlats/Restriction.lean",
+      "line": 32,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.chartRecovery": {
+      "file": "KFlats/Restriction.lean",
+      "line": 38,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.sliceObservation": {
+      "file": "KFlats/Restriction.lean",
+      "line": 48,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.rounded": {
+      "file": "KFlats/Restriction.lean",
+      "line": 57,
+      "kind": "def",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.roundedObservation": {
+      "file": "KFlats/Restriction.lean",
+      "line": 60,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.columnRecovery": {
+      "file": "KFlats/Restriction.lean",
+      "line": 80,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.joint": {
+      "file": "KFlats/Selection.lean",
+      "line": 9,
+      "kind": "def",
+      "axioms": []
+    },
+    "KFlats.choosePiece": {
+      "file": "KFlats/Selection.lean",
+      "line": 11,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.peelColumns": {
+      "file": "KFlats/Selection.lean",
+      "line": 64,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.invisible": {
+      "file": "KFlats/Sharp.lean",
+      "line": 11,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.plateauBound": {
+      "file": "KFlats/Sharp.lean",
+      "line": 19,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.planeTableLow": {
+      "file": "KFlats/Sharp.lean",
+      "line": 29,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.planeTableHigh": {
+      "file": "KFlats/Sharp.lean",
+      "line": 48,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.planeNumbers": {
+      "file": "KFlats/Sharp.lean",
+      "line": 66,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.sharpIntegral": {
+      "file": "KFlats/Sharp.lean",
+      "line": 75,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.aeSection": {
+      "file": "KFlats/Slicing.lean",
+      "line": 14,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.sectionDimension": {
+      "file": "KFlats/Slicing.lean",
+      "line": 83,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.extendRows": {
+      "file": "KFlats/Small.lean",
+      "line": 11,
+      "kind": "def",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.extendInjective": {
+      "file": "KFlats/Small.lean",
+      "line": 29,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.smallEquality": {
+      "file": "KFlats/Small.lean",
+      "line": 39,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.separatedCover": {
+      "file": "KFlats/Weighted.lean",
+      "line": 11,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.costAt": {
+      "file": "KFlats/Weighted.lean",
+      "line": 44,
+      "kind": "def",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.heavyCover": {
+      "file": "KFlats/Weighted.lean",
+      "line": 47,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.dyadicLevel": {
+      "file": "KFlats/Weighted.lean",
+      "line": 87,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "KFlats.weightedProjection": {
+      "file": "KFlats/Weighted.lean",
+      "line": 108,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

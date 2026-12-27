@@ -1,0 +1,394 @@
+KFlats.incidenceBound {B Y : Type} [NormedAddCommGroup B] [NormedSpace ℝ B] [FiniteDimensional ℝ B]
+  [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y] (E : Set (B × Y)) (P : Set ((B →L[ℝ] Y) × Y))
+  (hp : P.Nonempty) {s : ENNReal} (hs : 0 < s) (h : ∀ l ∈ P, s ≤ dimH (E ∩ ↑(KFlats.flat l.1 l.2))) :
+  s + dimH P ≤ dimH E + ↑(Module.finrank ℝ B * Module.finrank ℝ Y)
+KFlats.fullParameter {B Y : Type} [NormedAddCommGroup B] [NormedSpace ℝ B] [FiniteDimensional ℝ B]
+  [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y] (E : Set (B × Y)) (P : Set ((B →L[ℝ] Y) × Y))
+  (hp : P.Nonempty) {s : ENNReal} (hs : 0 < s) (ht : ↑((Module.finrank ℝ B + 1) * Module.finrank ℝ Y) ≤ dimH P)
+  (h : ∀ l ∈ P, s ≤ dimH (E ∩ ↑(KFlats.flat l.1 l.2))) : s + ↑(Module.finrank ℝ Y) ≤ dimH E
+KFlats.indexFull (m k : ℕ) {s : ℝ} (hs : 0 < s) : KFlats.index m k s ((↑k + 1) * ↑m) = s + ↑m
+KFlats.sharpFull {m k : ℕ} (E : Set (KFlats.V k × KFlats.V m)) (P : Set ((KFlats.V k →L[ℝ] KFlats.V m) × KFlats.V m))
+  (hp : P.Nonempty) {s : ℝ} (hs : 0 < s) (ht : ↑((k + 1) * m) ≤ dimH P)
+  (h : ∀ l ∈ P, ENNReal.ofReal s ≤ dimH (E ∩ ↑(KFlats.flat l.1 l.2))) :
+  ENNReal.ofReal (KFlats.index m k s ((↑k + 1) * ↑m)) ≤ dimH E
+KFlats.productExact {X : Type} [MetricSpace X] [SecondCountableTopology X] [MeasurableSpace X] [BorelSpace X]
+  (A : Set X) (ha : A.Nonempty) (m : ℕ) : dimH (A ×ˢ Set.univ) = dimH A + ↑m
+KFlats.cantorCompact {c : ℝ} (hc : 0 ≤ c) (hc' : c < 1) : IsCompact (Set.range (Cardinal.cantorFunction c))
+KFlats.cantorBounds {c : ℝ} (hc : 0 ≤ c) (hc' : c ≤ 1 / 2) (f : ℕ → Bool) :
+  0 ≤ Cardinal.cantorFunction c f ∧ Cardinal.cantorFunction c f ≤ 2
+KFlats.binaryRange : Set.Icc 0 2 ⊆ Set.range (Cardinal.cantorFunction (1 / 2))
+KFlats.cylinderBound {c : ℝ} (hc : 0 ≤ c) (hc' : c ≤ 1 / 2) (n : ℕ) (f g : ℕ → Bool) (h : ∀ i < n, f i = g i) :
+  |Cardinal.cantorFunction c f - Cardinal.cantorFunction c g| ≤ 2 * c ^ n
+KFlats.cylinderGap {c : ℝ} (hc : 0 < c) (hc' : c < 1 / 2) (n : ℕ) (f g : ℕ → Bool) (h : ∀ i < n, f i = g i)
+  (hn : f n ≠ g n) : (1 - 2 * c) * c ^ n ≤ |Cardinal.cantorFunction c f - Cardinal.cantorFunction c g|
+KFlats.cantorDimension {c : ℝ} (hc : 0 < c) (hc' : c < 1 / 2) {s : NNReal} (hs : 0 < s) (he : c ^ ↑s = 1 / 2) :
+  dimH (Set.range (Cardinal.cantorFunction c)) = ↑s
+KFlats.cantorCost {X : Type} [MetricSpace X] (U : Set X) {r : ENNReal} (hr : 0 < r) (hu : Metric.ediam U ≤ min r 1)
+  {d s : NNReal} (hd : 0 < d) (hs : 0 < s) {c : ℝ} (hc : 0 < c) (hc' : c < 1 / 2) (he : c ^ ↑s = 1 / 2) :
+  (KFlats.costAt (↑d + ↑s) r) (U ×ˢ Set.range (Cardinal.cantorFunction c)) ≤ Metric.ediam U ^ ↑d * (2 * 2 ^ ↑s)
+KFlats.cantorProduct {X : Type} [MetricSpace X] [SecondCountableTopology X] (A : Set X) (ha : A.Nonempty) {s : NNReal}
+  (hs : 0 < s) {c : ℝ} (hc : 0 < c) (hc' : c < 1 / 2) (he : c ^ ↑s = 1 / 2) :
+  dimH (A ×ˢ Set.range (Cardinal.cantorFunction c)) = dimH A + ↑s
+KFlats.universalFactor {u : ℝ} (hu : 0 < u) (hu' : u < 1) :
+  ∃ C,
+    C.Nonempty ∧
+      IsCompact C ∧
+        dimH C = ENNReal.ofReal u ∧
+          ∀ (Z : Type) [inst : MetricSpace Z] [SecondCountableTopology Z] (A : Set Z),
+            A.Nonempty → dimH (A ×ˢ C) = dimH A + ENNReal.ofReal u
+KFlats.label {r : ℕ} (δ : ℝ) (p : ℝ × KFlats.V r) (a : KFlats.V r) : Fin r → ℤ
+KFlats.collisions {r : ℕ} (δ R : ℝ) (p q : ℝ × KFlats.V r) : Set (KFlats.V r)
+KFlats.measurableCollisions {r : ℕ} (δ R : ℝ) (p q : ℝ × KFlats.V r) : MeasurableSet (KFlats.collisions δ R p q)
+KFlats.labelError {r : ℕ} {δ : ℝ} (hδ : 0 < δ) {p q : ℝ × KFlats.V r} {a : KFlats.V r}
+  (h : KFlats.label δ p a = KFlats.label δ q a) : ‖p.2 - q.2 - (p.1 - q.1) • a‖ ≤ δ
+KFlats.localize {r : ℕ} {δ R : ℝ} (hδ : 0 < δ) (hR : δ ≤ R) {p q : ℝ × KFlats.V r} {a : KFlats.V r}
+  (h : a ∈ KFlats.collisions δ R p q) : q ∈ Metric.closedBall p (2 * R)
+KFlats.shellVolume {r : ℕ} {δ R : ℝ} (hδ : 0 < δ) (hR : 0 < R) (p q : ℝ × KFlats.V r)
+  (hh : R ≤ δ ∨ R / 2 ≤ |p.1 - q.1|) : MeasureTheory.volume (KFlats.collisions δ R p q) ≤ ENNReal.ofReal (4 * δ / R) ^ r
+KFlats.radius (δ : ℝ) (i : ℕ) : ℝ
+KFlats.radiusPos {δ : ℝ} (hδ : 0 < δ) (i : ℕ) : δ ≤ KFlats.radius δ i
+KFlats.energy {r : ℕ} (δ R : ℝ) (p : ℝ × KFlats.V r) (A : Finset (ℝ × KFlats.V r)) (w : ℝ × KFlats.V r → ENNReal) :
+  ENNReal
+KFlats.shellStep {r : ℕ} {δ R : ℝ} (hδ : 0 < δ) (hR : δ ≤ R) (p : ℝ × KFlats.V r) (A : Finset (ℝ × KFlats.V r))
+  (w : ℝ × KFlats.V r → ENNReal) {σ : ℝ} {K : ENNReal}
+  (hb : ∑ q ∈ A, (Metric.closedBall p (2 * R)).indicator w q ≤ K * ENNReal.ofReal R ^ (↑r + σ)) (hs : 0 ≤ σ) :
+  KFlats.energy δ R p A w ≤
+    (if R ≤ δ then 0 else KFlats.energy δ (R / 2) p A w) + K * ENNReal.ofReal (4 * δ) ^ r * ENNReal.ofReal R ^ σ
+KFlats.localEnergy {r : ℕ} {δ σ : ℝ} (hδ : 0 < δ) (hs : 0 ≤ σ) (p : ℝ × KFlats.V r) (A : Finset (ℝ × KFlats.V r))
+  (w : ℝ × KFlats.V r → ENNReal) {K : ENNReal} (N : ℕ)
+  (hb :
+    ∀ i ≤ N,
+      ∑ q ∈ A, (Metric.closedBall p (2 * KFlats.radius δ i)).indicator w q ≤
+        K * ENNReal.ofReal (KFlats.radius δ i) ^ (↑r + σ)) :
+  KFlats.energy δ (KFlats.radius δ N) p A w ≤
+    (↑N + 1) * (K * ENNReal.ofReal (4 * δ) ^ r * ENNReal.ofReal (KFlats.radius δ N) ^ σ)
+KFlats.integratedSlicePairs {r : ℕ} {δ σ : ℝ} (hδ : 0 < δ) (hs : 0 ≤ σ) (A : Finset (ℝ × KFlats.V r))
+  (w : ℝ × KFlats.V r → ENNReal) (hw : ∑ p ∈ A, w p = 1) {K : ENNReal} (N : ℕ)
+  (hb :
+    ∀ p ∈ A,
+      ∀ i ≤ N,
+        ∑ q ∈ A, (Metric.closedBall p (2 * KFlats.radius δ i)).indicator w q ≤
+          K * ENNReal.ofReal (KFlats.radius δ i) ^ (↑r + σ)) :
+  ∫⁻ (a : KFlats.V r),
+      ∑ p ∈ A, ∑ q ∈ A, (KFlats.collisions δ (KFlats.radius δ N) p q).indicator (fun x => w p * w q) a ≤
+    (↑N + 1) * (K * ENNReal.ofReal (4 * δ) ^ r * ENNReal.ofReal (KFlats.radius δ N) ^ σ)
+KFlats.compactProduct {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X] (A : Set X)
+  (ha : A.Nonempty) (m : ℕ) : dimH (A ×ˢ Metric.closedBall 0 1) = dimH A + ↑m
+KFlats.compactReal (s : ℝ) (hs : 0 ≤ s) (hs' : s < 1) : ∃ A, IsCompact A ∧ A.Nonempty ∧ dimH A = ENNReal.ofReal s
+KFlats.compactDimension (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X] (s : ℝ) (hs : 0 ≤ s)
+  (hs' : s ≤ ↑(Module.finrank ℝ X)) : ∃ A, IsCompact A ∧ 0 ∈ A ∧ dimH A = ENNReal.ofReal s
+KFlats.fractionalTrace (h b j z : ℕ) (s t : ℝ) (hs : 0 ≤ s) (hs' : s ≤ ↑h) (ht : ↑j ≤ t)
+  (ht' : t ≤ (↑h + 1) * ↑j + ↑b * (↑j + ↑z)) :
+  ∃ P E U,
+    IsCompact U ∧
+      dimH U = ENNReal.ofReal s ∧
+        IsCompact P ∧
+          P.Nonempty ∧
+            IsCompact E ∧
+              dimH P = ENNReal.ofReal t ∧
+                dimH E = ENNReal.ofReal s + ↑j ∧
+                  E = {p | ∃ l ∈ P, ∃ x ∈ U, p = ((x, 0), l.1 (x, 0) + l.2)} ∧
+                    ∀ l ∈ P,
+                      (E ∩ ↑(KFlats.flat l.1 l.2)).Nonempty ∧ dimH (E ∩ ↑(KFlats.flat l.1 l.2)) = ENNReal.ofReal s
+KFlats.zeroEquality (k m : ℕ) (t : ℝ) (ht : 0 ≤ t) (ht' : t ≤ (↑k + 1) * ↑m) :
+  ∃ P E,
+    IsCompact P ∧
+      P.Nonempty ∧
+        IsCompact E ∧
+          dimH P = ENNReal.ofReal t ∧
+            dimH E = ENNReal.ofReal (KFlats.index m k 0 t) ∧ ∀ l ∈ P, (E ∩ ↑(KFlats.flat l.1 l.2)).Nonempty
+KFlats.plateauEquality (h b m : ℕ) (s t : ℝ) (hs : 0 < s) (hh : ⌈s⌉₊ = h) (ht : 0 ≤ t) (ht' : t ≤ ↑b * ↑m) :
+  ∃ P E,
+    IsCompact P ∧
+      P.Nonempty ∧
+        IsCompact E ∧
+          dimH P = ENNReal.ofReal t ∧
+            dimH E = ENNReal.ofReal (KFlats.index m (h + b) s t) ∧
+              ∀ l ∈ P, dimH (E ∩ ↑(KFlats.flat l.1 l.2)) = ENNReal.ofReal s
+KFlats.saturatedEquality (h b j z : ℕ) (s u : ℝ) (hs : 0 < s) (hh : ⌈s⌉₊ = h) (hu : 2 - (s - ↑h + 1) ≤ u)
+  (hu' : u ≤ ↑h + 1) :
+  have t := ↑b * (↑j + 1 + ↑z) + (↑h + 1) * ↑j + u;
+  ∃ P E,
+    IsCompact P ∧
+      P.Nonempty ∧
+        IsCompact E ∧
+          dimH P = ENNReal.ofReal t ∧
+            dimH E = ENNReal.ofReal (KFlats.index (j + 1 + z) (h + b) s t) ∧
+              ∀ l ∈ P, dimH (E ∩ ↑(KFlats.flat l.1 l.2)) = ENNReal.ofReal s
+KFlats.embeddingDimension {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+  [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y] (L : X →ₗ[ℝ] Y) (hi : Function.Injective ⇑L)
+  (A : Set X) : dimH (⇑L '' A) = dimH A
+KFlats.V (d : ℕ) : Type
+KFlats.Active (h b j z : ℕ) : Type
+KFlats.assemble (h b j z : ℕ) : KFlats.Active h b j z →ₗ[ℝ] KFlats.V h × KFlats.V b →L[ℝ] KFlats.V j × KFlats.V z
+KFlats.assemble_injective {h b j z : ℕ} : Function.Injective ⇑(KFlats.assemble h b j z)
+KFlats.embed (h b j z : ℕ) : KFlats.V h × KFlats.V j →ₗ[ℝ] (KFlats.V h × KFlats.V b) × KFlats.V j × KFlats.V z
+KFlats.embed_injective {h b j z : ℕ} : Function.Injective ⇑(KFlats.embed h b j z)
+KFlats.compactTrace (h b j z d : ℕ) (hd : d ≤ h * j + b * (j + z)) :
+  ∃ P E,
+    IsCompact P ∧
+      P.Nonempty ∧
+        IsCompact E ∧
+          dimH P = ↑(d + j) ∧
+            dimH E = ↑(h + j) ∧
+              E = {p | ∃ l ∈ P, ∃ x ∈ Metric.closedBall 0 1, p = ((x, 0), l.1 (x, 0) + l.2)} ∧
+                ∀ l ∈ P, (E ∩ ↑(KFlats.flat l.1 l.2)).Nonempty ∧ dimH (E ∩ ↑(KFlats.flat l.1 l.2)) = ↑h
+KFlats.uniformFibers {X Y : Type} [MetricSpace X] [MetricSpace Y] [SecondCountableTopology Y] (S : Set (Y × X))
+  (P : Set Y) {d e t : NNReal} (hd : 0 < d) (he : 0 < e) {ρ : ENNReal} (hr : 0 < ρ)
+  (h : ∀ y ∈ P, (1 - ENNReal.ofReal (1 / 2) ^ ↑e)⁻¹ < (KFlats.costAt (↑d + ↑e) ρ) (Prod.mk y ⁻¹' S))
+  (hs : dimH S < ↑(d + t)) : dimH P ≤ ↑t
+KFlats.fiberDimension {X Y : Type} [MetricSpace X] [MetricSpace Y] [SecondCountableTopology Y] (S : Set (Y × X))
+  (P : Set Y) (hp : P.Nonempty) {s : ENNReal} (hs : 0 < s) (hf : ∀ y ∈ P, s ≤ dimH (Prod.mk y ⁻¹' S)) :
+  s + dimH P ≤ dimH S
+KFlats.exceptionalTimes {a b x y τ : ℝ} (hu : a ^ 2 + b ^ 2 = 1) (hx : |x| ≤ 1) (ht : τ ≤ 1 / 4) (h1 : |a + x * b| < τ)
+  (h2 : |a + y * b| < τ) : 1 / 4 ≤ |b| ∧ |x - y| ≤ 8 * τ
+KFlats.longRecovery {a b c d f g x y D τ : ℝ} (hu : f ^ 2 + g ^ 2 = 1) (hx : |x| ≤ 1) (hd : |d| ≤ 1)
+  (ht : τ ≤ |f + g * x|) (hxy : |x - y| ≤ D) (hz : |a + b * x - (c + d * y)| ≤ D)
+  (he : |-g * (a - c) + f * (b - d)| ≤ D) : τ * |f * (a - c) + g * (b - d)| ≤ 4 * D
+KFlats.normalizedObservation {a b c d x z t D A : ℝ} (hd : |d| ≤ 1) (ha : 0 ≤ A) (hx : |x - t| ≤ D)
+  (hz : |a + b * x - z| ≤ D) : |A * (a - c + (b - d) * x) - A * (z - c - d * t)| ≤ 2 * A * D
+KFlats.flat {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+  (S : X →L[ℝ] Y) (a : Y) : AffineSubspace ℝ (X × Y)
+KFlats.mem_flat {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+  (S : X →L[ℝ] Y) (a : Y) (p : X × Y) : p ∈ KFlats.flat S a ↔ p.2 = S p.1 + a
+KFlats.flatRank {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+  (S : X →L[ℝ] Y) (a : Y) : Module.finrank ℝ ↥(KFlats.flat S a).direction = Module.finrank ℝ X
+KFlats.flatInjective {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] :
+  Function.Injective fun p => KFlats.flat p.1 p.2
+KFlats.markDimension {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+  (E : Set (X × Y)) (S : X →L[ℝ] Y) (a : Y) : dimH (E ∩ ↑(KFlats.flat S a)) = dimH {x | (x, S x + a) ∈ E}
+KFlats.slopeRank {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+  [FiniteDimensional ℝ X] [FiniteDimensional ℝ Y] :
+  Module.finrank ℝ (X →L[ℝ] Y) = Module.finrank ℝ X * Module.finrank ℝ Y
+KFlats.parallelBound {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] {m : ℕ} [MeasurableSpace X] [BorelSpace X]
+  (E : Set (X × (Fin m → ℝ))) (S : X →L[ℝ] Fin m → ℝ) (A : Set (Fin m → ℝ)) (hA : MeasureTheory.volume A ≠ 0)
+  {s : ENNReal} (hs : 0 < s) (h : ∀ a ∈ A, s ≤ dimH (E ∩ ↑(KFlats.flat S a))) : s + ↑m ≤ dimH E
+KFlats.fullFamilyBound {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] {m : ℕ} [MeasurableSpace X] [BorelSpace X]
+  [FiniteDimensional ℝ X] [MeasurableSpace (X →L[ℝ] Fin m → ℝ)] [BorelSpace (X →L[ℝ] Fin m → ℝ)]
+  (μ : MeasureTheory.Measure (X →L[ℝ] Fin m → ℝ)) [MeasureTheory.SigmaFinite μ] (E : Set (X × (Fin m → ℝ)))
+  (P : Set ((X →L[ℝ] Fin m → ℝ) × (Fin m → ℝ))) (hm : MeasurableSet P) (hp : (μ.prod MeasureTheory.volume) P ≠ 0)
+  {s : ENNReal} (hs : 0 < s) (h : ∀ p ∈ P, s ≤ dimH (E ∩ ↑(KFlats.flat p.1 p.2))) : s + ↑m ≤ dimH E
+KFlats.numerators (M p q : ℕ) : Finset ℕ
+KFlats.traceBins (M p q N : ℕ) : Finset ℕ
+KFlats.numeratorRange {M p q : ℕ} (hp : p ≤ q) (hq : 0 < q) : KFlats.numerators M p q ⊆ Finset.range (q * M)
+KFlats.traceCount {M p q Q N : ℕ} (hp : p ≤ q) (hq : 0 < q) (hQ : q ≤ Q) (hN : 0 < N) :
+  (KFlats.traceBins M p q N).card ≤ min (M * M) (min (Q * M) N)
+KFlats.gridExponent {M p q Q N : ℕ} (j : ℕ) {s u : ℝ} (hp : p ≤ q) (hq : 0 < q) (hQ : q ≤ Q) (hN : 0 < N)
+  (hm : ↑M ≤ ↑N ^ (u / 2)) (hd : ↑Q ≤ ↑N ^ (s / 2)) : ↑(KFlats.traceBins M p q N).card * ↑N ^ j ≤ ↑N ^ KFlats.gain s j u
+KFlats.fareyGap {p q a b Q : ℕ} (hq : 0 < q) (hb : 0 < b) (hqQ : q ≤ Q) (hbQ : b ≤ Q) (hlt : p * b < a * q) :
+  1 / ↑Q ^ 2 ≤ ↑a / ↑b - ↑p / ↑q
+KFlats.Lines (m : ℕ) : Type
+KFlats.observe {m : ℕ} (D : ℝ) (l : KFlats.Lines m) (x : ℝ) : ℝ × (Fin m → ℤ)
+KFlats.binDiameter {v w : ℝ} (h : ⌊v⌋ = ⌊w⌋) : |v - w| < 1
+KFlats.interpolate {a b c d x y D τ : ℝ} (hx : 0 ≤ x) (hy : y ≤ 1) (ht : 0 < τ) (hxy : τ ≤ y - x)
+  (h1 : ⌊D * (a + b * x)⌋ = ⌊D * (c + d * x)⌋) (h2 : ⌊D * (a + b * y)⌋ = ⌊D * (c + d * y)⌋) :
+  τ * |D * (a - c)| < 2 ∧ τ * |D * (b - d)| < 2
+KFlats.separated {m : ℕ} (D τ : ℝ) (L : Finset (KFlats.Lines m)) : Prop
+KFlats.pairInjection {m : ℕ} {D τ : ℝ} (ht : 0 < τ) (L : Finset (KFlats.Lines m)) (A B : KFlats.Lines m → Finset ℝ)
+  (hs : KFlats.separated D τ L) (hw : ∀ l ∈ L, ∀ x ∈ A l, ∀ y ∈ B l, 0 ≤ x ∧ y ≤ 1 ∧ τ ≤ y - x) :
+  Set.InjOn (fun z => (KFlats.observe D z.fst z.snd.1, KFlats.observe D z.fst z.snd.2)) ↑(L.sigma fun l => A l ×ˢ B l)
+KFlats.pairCount {m : ℕ} {D τ : ℝ} (ht : 0 < τ) (L : Finset (KFlats.Lines m)) (A B : KFlats.Lines m → Finset ℝ)
+  (P : Finset (ℝ × (Fin m → ℤ))) (hs : KFlats.separated D τ L) (ha : ∀ l ∈ L, ∀ x ∈ A l, KFlats.observe D l x ∈ P)
+  (hb : ∀ l ∈ L, ∀ y ∈ B l, KFlats.observe D l y ∈ P) (hw : ∀ l ∈ L, ∀ x ∈ A l, ∀ y ∈ B l, 0 ≤ x ∧ y ≤ 1 ∧ τ ≤ y - x) :
+  ∑ l ∈ L, (A l).card * (B l).card ≤ P.card ^ 2
+KFlats.rowGain (σ u : ℝ) : ℝ
+KFlats.gain (σ : ℝ) (j : ℕ) (u : ℝ) : ℝ
+KFlats.blocks (d c : ℝ) (f : ℝ → ℝ) (T : ℝ) : ℝ
+KFlats.projection (d l t : ℝ) : ℝ
+KFlats.residual (m k : ℕ) (s t : ℝ) : ℝ
+KFlats.D (m k : ℕ) (s t : ℝ) : ℝ
+KFlats.index (m k : ℕ) (s t : ℝ) : ℝ
+KFlats.blockValue {d c u : ℝ} {f : ℝ → ℝ} (hd : 0 < d) (hj : f d = c + f 0) (j : ℕ) (hu : 0 ≤ u) (hu' : u ≤ d) :
+  KFlats.blocks d c f (d * ↑j + u) = c * ↑j + f u
+KFlats.splitParameter {d T : ℝ} {m : ℕ} (hd : 0 < d) (hm : 0 < m) (ht : 0 ≤ T) (ht' : T ≤ d * ↑m) :
+  ∃ j < m, ∃ u, 0 ≤ u ∧ u ≤ d ∧ T = d * ↑j + u
+KFlats.rowZero {σ : ℝ} (hs : 0 ≤ σ) : KFlats.rowGain σ 0 = 0
+KFlats.rowFull {σ u : ℝ} (hs : 0 ≤ σ) (hu : 2 ≤ u) : KFlats.rowGain σ u = 1
+KFlats.rowClip {σ : ℝ} (hs : 0 ≤ σ) (u : ℝ) : KFlats.rowGain σ (min u 2) = KFlats.rowGain σ u
+KFlats.projectionValue {d l u : ℝ} (hl : 0 ≤ l) (hd : 0 < d) (hld : l ≤ d) (j : ℕ) (hu : 0 ≤ u) (hu' : u ≤ d) :
+  KFlats.projection d l (d * ↑j + u) = l * ↑j + min u l
+KFlats.projectionStep {d l t : ℝ} {m : ℕ} (hm : 0 < m) (hl : 2 ≤ l) (hld : l ≤ d) (ht : 0 ≤ t) (ht' : t ≤ d * ↑m) :
+  have a := KFlats.projection d 1 t;
+  0 ≤ t - a ∧ t - a ≤ (d - 1) * ↑m ∧ a + KFlats.projection (d - 1) (l - 1) (t - a) = KFlats.projection d l t
+KFlats.gainValue {m k : ℕ} {s t u : ℝ} (hs : 0 < s) (j : ℕ) (h : KFlats.residual m k s t = (↑⌈s⌉₊ + 1) * ↑j + u)
+  (hu : 0 ≤ u) (hu' : u ≤ ↑⌈s⌉₊ + 1) : KFlats.D m k s t = KFlats.gain (s - ↑⌈s⌉₊ + 1) j u
+KFlats.allocation {m k : ℕ} {s t : ℝ} (hm : 0 < m) (hs : 0 < s) (ht : t ≤ (↑k + 1) * ↑m) :
+  ∃ j < m,
+    ∃ u,
+      0 ≤ u ∧
+        u ≤ ↑⌈s⌉₊ + 1 ∧
+          KFlats.residual m k s t = (↑⌈s⌉₊ + 1) * ↑j + u ∧ KFlats.index m k s t = s + KFlats.gain (s - ↑⌈s⌉₊ + 1) j u
+KFlats.removeColumn (m k : ℕ) {s : ℝ} (hs : s ≤ ↑k) (t : ℝ) : KFlats.D m (k + 1) s t = KFlats.D m k s (max 0 (t - ↑m))
+KFlats.sliceIndex (m k : ℕ) {s t : ℝ} (hk : 1 ≤ k) (hs : ↑k - 1 < s) (hs' : s ≤ ↑k) (ht : 0 ≤ t)
+  (ht' : t ≤ (↑k + 1) * ↑m) (hm : 0 < m) : KFlats.D m k s t = KFlats.D m 1 (s - ↑k + 1) (KFlats.projection (↑k + 1) 2 t)
+KFlats.mass {ι α : Type} [DecidableEq α] (T : Finset ι) (p : ι → ℝ) (f : ι → α) (y : α) : ℝ
+KFlats.massSum {ι α : Type} [DecidableEq α] (T : Finset ι) (p : ι → ℝ) (f : ι → α) :
+  ∑ y ∈ Finset.image f T, KFlats.mass T p f y = ∑ i ∈ T, p i
+KFlats.massPos {ι α : Type} [DecidableEq α] (T : Finset ι) (p : ι → ℝ) (f : ι → α) (hp : ∀ i ∈ T, 0 < p i) (y : α)
+  (hy : y ∈ Finset.image f T) : 0 < KFlats.mass T p f y
+KFlats.gibbsPoint {p q : ℝ} (hp : 0 < p) (hq : 0 < q) : p * (Real.log q - Real.log p) ≤ q - p
+KFlats.pairedEntropy {ι α : Type} [DecidableEq α] (T : Finset ι) (p : ι → ℝ) (f g : ι → α) (hp : ∀ i ∈ T, 0 < p i)
+  (hn : ∑ i ∈ T, p i = 1) (hi : Set.InjOn (fun i => (f i, g i)) ↑T) :
+  ∑ i ∈ T, p i * (Real.log (KFlats.mass T p f (f i)) + Real.log (KFlats.mass T p g (g i)) - Real.log (p i)) ≤ 0
+KFlats.Sample (m : ℕ) : Type
+KFlats.twoWindowInfo {m : ℕ} {D τ : ℝ} (ht : 0 < τ) (L : Finset (KFlats.Lines m)) (A B : KFlats.Lines m → Finset ℝ)
+  (hs : KFlats.separated D τ L) (hw : ∀ l ∈ L, ∀ x ∈ A l, ∀ y ∈ B l, 0 ≤ x ∧ y ≤ 1 ∧ τ ≤ y - x) (w : KFlats.Lines m → ℝ)
+  (a b : KFlats.Lines m → ℝ → ℝ) (hw0 : ∀ l ∈ L, 0 < w l) (hw1 : ∑ l ∈ L, w l = 1)
+  (ha : ∀ l ∈ L, (∀ x ∈ A l, 0 < a l x) ∧ ∑ x ∈ A l, a l x = 1)
+  (hb : ∀ l ∈ L, (∀ y ∈ B l, 0 < b l y) ∧ ∑ y ∈ B l, b l y = 1) :
+  have T := L.sigma fun l => A l ×ˢ B l;
+  have p := fun z => w z.fst * a z.fst z.snd.1 * b z.fst z.snd.2;
+  have f := fun z => KFlats.observe D z.fst z.snd.1;
+  have g := fun z => KFlats.observe D z.fst z.snd.2;
+  ∑ l ∈ L, w l * -Real.log (w l) ≤
+    ∑ z ∈ T,
+      p z *
+        (Real.log (a z.fst z.snd.1) - Real.log (KFlats.mass T p f (f z)) +
+          (Real.log (b z.fst z.snd.2) - Real.log (KFlats.mass T p g (g z))))
+KFlats.horizontal {r m : ℕ} (W : Submodule ℝ (KFlats.V r × KFlats.V m)) : ↥W →ₗ[ℝ] KFlats.V r
+KFlats.verticalRank {r m : ℕ} (W : Submodule ℝ (KFlats.V r × KFlats.V m)) (S : KFlats.V r →L[ℝ] KFlats.V m)
+  (h : (↑S).graph ≤ W) : r + Module.finrank ℝ ↥(KFlats.horizontal W).ker = Module.finrank ℝ ↥W
+KFlats.narrowSlopes {r m : ℕ} (W : Submodule ℝ (KFlats.V r × KFlats.V m)) (S : KFlats.V r →L[ℝ] KFlats.V m)
+  (h : (↑S).graph ≤ W) {j : ℕ} (hj : Module.finrank ℝ ↥W = r + j) : dimH {T | (↑T).graph ≤ W} = ↑(r * j)
+KFlats.pinnedNarrow {r m : ℕ} (W : Submodule ℝ (KFlats.V r × KFlats.V m)) (S : KFlats.V r →L[ℝ] KFlats.V m)
+  (h : (↑S).graph ≤ W) {j : ℕ} (hj : Module.finrank ℝ ↥W = r + j) (z : KFlats.V r × KFlats.V m) :
+  dimH {p | (↑p.1).graph ≤ W ∧ z ∈ KFlats.flat p.1 p.2} = ↑(r * j)
+KFlats.alpha (t : ℝ) : ℝ
+KFlats.beta (t : ℝ) : ℝ
+KFlats.betaBound (s : ℝ) (j : ℕ) (u : ℝ) : KFlats.gain s j u ≤ KFlats.beta (2 * ↑j + u)
+KFlats.globalWidth {t a p k : ℝ} (hp : 0 ≤ p) (ha : p ≤ a) (hk : a ≤ k) :
+  a + p - max (2 - t) 0 * k ≤ KFlats.alpha t * a + KFlats.beta t * p
+KFlats.capWidth {t a p r : ℝ} (ht : 2 ≤ t) : a + p + (t - 2) * r ≤ KFlats.alpha t * max a r + KFlats.beta t * max p r
+KFlats.cellCancellation {b q C t a : ℝ} (hb : 0 < b) (hq : 0 < q) (hc : 0 < C) :
+  Real.log (b / q) - Real.log (C * 2 ^ (-t * a) / q) = t * a * Real.log 2 + Real.log b - Real.log C
+KFlats.peelGain {N d p a γ b s u : ℝ} (j : ℕ) (hp : p ≤ a) (hd : d < KFlats.gain s j u)
+  (ht : 2 ^ (γ * N - KFlats.alpha (2 * ↑j + u) * a - KFlats.beta (2 * ↑j + u) * p) < b) :
+  N * d + γ * N < p * d + (2 * ↑j + u) * a + Real.log b / Real.log 2 + (N - a) * d
+KFlats.prismCost {X : Type} [MetricSpace X] [MeasurableSpace X] [BorelSpace X] {m : ℕ} (U : Set X) {r : ENNReal}
+  (hr : 0 < r) (hu : Metric.ediam U ≤ min r 1) {d : NNReal} (hd : 0 < d) {R : ℝ} (hR : 0 < R) :
+  (MeasureTheory.OuterMeasure.mkMetric'.pre (fun S => Metric.ediam S ^ (↑d + ↑m)) r) (U ×ˢ Metric.ball 0 R) ≤
+    Metric.ediam U ^ ↑d * ENNReal.ofReal (2 * R + 1) ^ m
+KFlats.productUpper {X : Type} [MetricSpace X] [MeasurableSpace X] [BorelSpace X] [SecondCountableTopology X]
+  (E : Set X) (m : ℕ) : dimH (E ×ˢ Set.univ) ≤ dimH E + ↑m
+KFlats.hitBound {B Y : Type} [NormedAddCommGroup B] [NormedSpace ℝ B] [FiniteDimensional ℝ B] [NormedAddCommGroup Y]
+  [NormedSpace ℝ Y] [FiniteDimensional ℝ Y] (E : Set (B × Y)) (P : Set ((B →L[ℝ] Y) × Y))
+  (h : ∀ l ∈ P, (E ∩ ↑(KFlats.flat l.1 l.2)).Nonempty) : dimH P - ↑(Module.finrank ℝ B * Module.finrank ℝ Y) ≤ dimH E
+KFlats.probe {m : ℕ} (v : Fin m → ℝ) (l : KFlats.Lines m) : ℝ × ℝ
+KFlats.probeShear {m : ℕ} (a u : Fin m → ℝ) (z : ℝ) (l : KFlats.Lines m) :
+  KFlats.probe (a - z • u) l + z • KFlats.probe u l = KFlats.probe a l
+KFlats.projected {m : ℕ} (D : ℝ) (v : Fin m → ℝ) (l : KFlats.Lines m) : ℤ × ℤ
+KFlats.secondMoment {ι α : Type} [DecidableEq α] (T : Finset ι) (w : ι → ℝ) (f : ι → α) :
+  ∑ y ∈ Finset.image f T, KFlats.mass T w f y ^ 2 = ∑ i ∈ T, w i * KFlats.mass T w f (f i)
+KFlats.heavyCells {ι α : Type} [DecidableEq α] (T : Finset ι) (w : ι → ℝ) (f : ι → α) (hw : ∀ i ∈ T, 0 ≤ w i) (H : ℝ) :
+  (∑ i ∈ T with H < KFlats.mass T w f (f i), w i) * H ≤ ∑ y ∈ Finset.image f T, KFlats.mass T w f y ^ 2
+KFlats.selectProbe {m : ℕ} (V : Finset (Fin m → ℝ)) (hv : V.Nonempty) (T : Finset (KFlats.Lines m))
+  (w : KFlats.Lines m → ℝ) (hw : ∀ i ∈ T, 0 ≤ w i) (K : Finset ℕ) (H : ℕ → ℝ) (hh : ∀ k ∈ K, 0 < H k) :
+  ∃ v ∈ V,
+    ↑V.card *
+        ∑ k ∈ K, ∑ i ∈ T with H k < KFlats.mass T w (KFlats.projected (2 ^ k) v) (KFlats.projected (2 ^ k) v i), w i ≤
+      ∑ k ∈ K,
+        (∑ u ∈ V,
+            ∑ y ∈ Finset.image (KFlats.projected (2 ^ k) u) T, KFlats.mass T w (KFlats.projected (2 ^ k) u) y ^ 2) /
+          H k
+KFlats.fiberBound {m : ℕ} {α : Type} [DecidableEq α] (T U B : Finset (KFlats.Lines m)) (hsub : B ⊆ U) (hu : U ⊆ T)
+  (w : KFlats.Lines m → ℝ) (hw : ∀ i ∈ T, 0 ≤ w i) (D : ℝ) (v : Fin m → ℝ) (y : ℤ × ℤ)
+  (hy : ∀ i ∈ U, KFlats.projected D v i = y) (cube : KFlats.Lines m → α) {r H : ℝ} (hr : 0 < r) (hH : 0 ≤ H)
+  (hden : r ≤ ∑ i ∈ U, w i) (htest : ∀ i ∈ B, KFlats.mass ({j ∈ T | cube j = cube i}) w (KFlats.projected D v) y ≤ H) :
+  (∑ i ∈ B, w i) / ∑ i ∈ U, w i ≤ ↑(Finset.image cube B).card * H / r
+KFlats.liftPair {r : ℕ} (z a : KFlats.V r) : ℝ × ℝ →L[ℝ] (ℝ × ℝ) × KFlats.V r
+KFlats.lineRestriction {r m : ℕ} (M : (ℝ × ℝ) × KFlats.V r →L[ℝ] KFlats.V m) (z a : KFlats.V r) : ℝ × ℝ →L[ℝ] KFlats.V m
+KFlats.homogeneousChart {r : ℕ} (C : (ℝ × ℝ) ≃L[ℝ] ℝ × ℝ) (B : ℝ × ℝ →L[ℝ] KFlats.V r) :
+  ∃ z a, (↑C).prod B = KFlats.liftPair z a ∘SL ↑C
+KFlats.collisionTransfer {r m : ℕ} (M N : (ℝ × ℝ) × KFlats.V r →L[ℝ] KFlats.V m) (C : ℝ × ℝ →L[ℝ] ℝ × ℝ)
+  (z a : KFlats.V r) :
+  ‖M ∘SL KFlats.liftPair z a ∘SL C - N ∘SL KFlats.liftPair z a ∘SL C‖ ≤
+    ‖KFlats.lineRestriction M z a - KFlats.lineRestriction N z a‖ * ‖C‖
+KFlats.chartRecovery {m : ℕ} (L T : ℝ × ℝ →L[ℝ] KFlats.V m) (C : (ℝ × ℝ) ≃L[ℝ] ℝ × ℝ) :
+  ‖L - T‖ ≤ ‖L ∘SL ↑C - T ∘SL ↑C‖ * ‖↑C.symm‖
+KFlats.sliceObservation {r m : ℕ} (M : (ℝ × ℝ) × KFlats.V r →L[ℝ] KFlats.V m) (z a y : KFlats.V r) (x : ℝ) :
+  ‖M ((1, x), y) - (M ((1, 0), z) + x • M ((0, 1), a))‖ ≤ ‖M‖ * ‖y - z - x • a‖
+KFlats.rounded {r : ℕ} (δ : ℝ) (p : ℝ × KFlats.V r) (a : KFlats.V r) : KFlats.V r
+KFlats.roundedObservation {r m : ℕ} (M : (ℝ × ℝ) × KFlats.V r →L[ℝ] KFlats.V m) (a : KFlats.V r) (p : ℝ × KFlats.V r)
+  {δ : ℝ} (hδ : 0 < δ) : ‖M ((1, p.1), p.2) - (KFlats.lineRestriction M (KFlats.rounded δ p a) a) (1, p.1)‖ ≤ ‖M‖ * δ
+KFlats.columnRecovery {r m : ℕ} (B Q : KFlats.V r →L[ℝ] KFlats.V m) (v c : KFlats.V m) (x x' : KFlats.V r) (y y' : ℝ)
+  (o : KFlats.V m) {δ scale : ℝ} (hl : 0 ≤ scale) (hx : ‖x - x'‖ ≤ δ) (hy : |y - y'| ≤ δ) (hc : ‖c - v‖ ≤ δ)
+  (ho : ‖B x + y • c - o‖ ≤ δ) : ‖scale • (B - Q) x - scale • (o - Q x' - y' • v)‖ ≤ scale * ((1 + ‖Q‖ + |y| + ‖v‖) * δ)
+KFlats.joint {ι α β : Type} (B : ℕ → ι → α) (c : ι → β) (q : ℕ) (x : ι) : α × β
+KFlats.choosePiece {ι α β : Type} [DecidableEq α] [DecidableEq β] (A : Finset ι) (w : ι → ℝ) (B : ℕ → ι → α) (c : ι → β)
+  (N : ℕ) {U T C : ℝ} (hU : 0 < U) (hT : 0 < T) (hw : ∀ x ∈ A, 0 < w x) (ha : A.Nonempty)
+  (hc : ∀ i ≤ N, ∀ (z : α × β), KFlats.mass A w (KFlats.joint B c i) z * T ^ i ≤ C) :
+  ∃ q ≤ N,
+    ∃ x ∈ A,
+      have P := {y ∈ A | KFlats.joint B c q y = KFlats.joint B c q x};
+      (∑ y ∈ A, w y) * (T / U) ^ q ≤ ↑(Finset.image (KFlats.joint B c 0) A).card * C ∧
+        ∀ (i : ℕ), q ≤ i → i ≤ N → ∀ (z : α), KFlats.mass P w (B i) z / ∑ y ∈ P, w y ≤ 1 / U ^ (i - q)
+KFlats.peelColumns {ι α β : Type} [DecidableEq α] [DecidableEq β] [DecidableEq ι] (A : Finset ι) (w : ι → ℝ)
+  (B : ℕ → ι → α) (c : ι → β) (N : ℕ) {U T C ε : ℝ} (hU : 0 < U) (hT : U < T) (hε : 0 < ε) (hw : ∀ x ∈ A, 0 < w x)
+  (hc : ∀ i ≤ N, ∀ (z : α × β), KFlats.mass A w (KFlats.joint B c i) z * T ^ i ≤ C) :
+  ∃ F,
+    (↑F).Pairwise Disjoint ∧
+      ∑ x ∈ A \ F.biUnion id, w x < ε ∧
+        ∀ P ∈ F,
+          P ⊆ A ∧
+            ∃ q ≤ N,
+              ∃ x ∈ P,
+                (∀ y ∈ P, KFlats.joint B c q y = KFlats.joint B c q x) ∧
+                  ε * (T / U) ^ q ≤ ↑(Finset.image (KFlats.joint B c 0) A).card * C ∧
+                    ∀ (i : ℕ), q ≤ i → i ≤ N → ∀ (z : α), KFlats.mass P w (B i) z / ∑ y ∈ P, w y ≤ 1 / U ^ (i - q)
+KFlats.invisible {m k : ℕ} {s t : ℝ} (hs : 0 < s) (ht : t ≤ (↑k - ↑⌈s⌉₊) * ↑m) : KFlats.index m k s t = s
+KFlats.plateauBound {m k : ℕ} {s t : ℝ} (hs : 0 < s) (ht : t ≤ (↑k - ↑⌈s⌉₊) * ↑m)
+  (E : Set (EuclideanSpace ℝ (Fin (k + m)))) (P : Set (AffineSubspace ℝ (EuclideanSpace ℝ (Fin (k + m)))))
+  (hp : P.Nonempty) (h : ∀ L ∈ P, ENNReal.ofReal s ≤ dimH (E ∩ ↑L)) : ENNReal.ofReal (KFlats.index m k s t) ≤ dimH E
+KFlats.planeTableLow {s t : ℝ} (hs : 0 < s) (hs' : s ≤ 1) :
+  (t ≤ 2 → KFlats.index 2 2 s t = s) ∧
+    (2 ≤ t → t ≤ 4 → KFlats.index 2 2 s t = s + KFlats.rowGain s (t - 2)) ∧
+      (4 ≤ t → t ≤ 6 → KFlats.index 2 2 s t = s + (1 + KFlats.rowGain s (t - 4)))
+KFlats.planeTableHigh {s t : ℝ} (hs : 1 < s) (hs' : s ≤ 2) :
+  (0 ≤ t → t ≤ 3 → KFlats.index 2 2 s t = s + KFlats.rowGain (s - 1) t) ∧
+    (3 ≤ t → t ≤ 6 → KFlats.index 2 2 s t = s + (1 + KFlats.rowGain (s - 1) (t - 3)))
+KFlats.planeNumbers : KFlats.index 2 2 (1 / 2) (7 / 2) = 3 / 2 ∧ KFlats.index 2 2 (3 / 2) (7 / 2) = 3
+KFlats.sharpIntegral (h b j z d : ℕ) (hd : d ≤ h * j + b * (j + z)) (hl : j = 0 ∨ h * j + b * (j + z) ≤ d + h) :
+  ∃ P E,
+    IsCompact P ∧
+      P.Nonempty ∧
+        IsCompact E ∧
+          dimH P = ↑(d + j) ∧
+            dimH E = ENNReal.ofReal (KFlats.index (j + z) (h + b) (↑h) (↑d + ↑j)) ∧
+              ∀ l ∈ P, (E ∩ ↑(KFlats.flat l.1 l.2)).Nonempty ∧ dimH (E ∩ ↑(KFlats.flat l.1 l.2)) = ↑h
+KFlats.aeSection {X : Type} [MetricSpace X] {m : ℕ} [MeasurableSpace X] [BorelSpace X] (E : Set X) {f : X → Fin m → ℝ}
+  {K : NNReal} (hf : LipschitzWith K f) {d : NNReal} (hd : 0 < d) (he : dimH E < ↑d + ↑m) :
+  ∀ᵐ (y : Fin m → ℝ), dimH (E ∩ f ⁻¹' {y}) ≤ ↑d
+KFlats.sectionDimension {X : Type} [MetricSpace X] {m : ℕ} [MeasurableSpace X] [BorelSpace X] (E : Set X)
+  {f : X → Fin m → ℝ} {K : NNReal} (hf : LipschitzWith K f) (A : Set (Fin m → ℝ)) (hA : MeasureTheory.volume A ≠ 0)
+  {s : ENNReal} (hs : 0 < s) (hh : ∀ y ∈ A, s ≤ dimH (E ∩ f ⁻¹' {y})) : s + ↑m ≤ dimH E
+KFlats.extendRows {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] {b : ℕ}
+  (e : KFlats.V b ≃ₗ[ℝ] KFlats.V b →L[ℝ] ℝ) :
+  (((X × KFlats.V b →L[ℝ] Y) × Y) × KFlats.V b) × ℝ →ₗ[ℝ] (X × KFlats.V b →L[ℝ] Y × ℝ) × Y × ℝ
+KFlats.extendInjective {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+  {b : ℕ} (e : KFlats.V b ≃ₗ[ℝ] KFlats.V b →L[ℝ] ℝ) : Function.Injective ⇑(KFlats.extendRows e)
+KFlats.smallEquality (h b j z : ℕ) (s u : ℝ) (hs : 0 < s) (hh : ⌈s⌉₊ = h) (hu : 0 < u) (hu' : u ≤ s - ↑h + 1)
+  (hu1 : u < 1) :
+  have t := ↑b * (↑j + ↑z + 1) + (↑h + 1) * ↑j + u;
+  ∃ P E,
+    IsCompact P ∧
+      P.Nonempty ∧
+        IsCompact E ∧
+          dimH P = ENNReal.ofReal t ∧
+            dimH E = ENNReal.ofReal (KFlats.index (j + z + 1) (h + b) s t) ∧
+              ∀ l ∈ P, dimH (E ∩ ↑(KFlats.flat l.1 l.2)) = ENNReal.ofReal s
+KFlats.separatedCover {Y : Type} [MetricSpace Y] [SecondCountableTopology Y] (A : Set Y) {R : ℝ} (hp : 0 < R) :
+  ∃ B ⊆ A, B.Countable ∧ (B.Pairwise fun x y => R < dist x y) ∧ A ⊆ ⋃ b, Metric.closedBall (↑b) R
+KFlats.costAt {Y : Type} [MetricSpace Y] (t : ℝ) (r : ENNReal) : MeasureTheory.OuterMeasure Y
+KFlats.heavyCover {Y : Type} [MetricSpace Y] [SecondCountableTopology Y] (A : Set Y) (V : ℕ → Set Y) (w : ℕ → ENNReal)
+  {R : ℝ} (hp : 0 < R) {r : ENNReal} (hr : ENNReal.ofReal (2 * R) ≤ r) {t : ℝ} (ht : 0 ≤ t)
+  (hd : ∀ (i : ℕ), Metric.ediam (V i) ≤ ENNReal.ofReal R)
+  (hw : ∀ y ∈ A, 1 ≤ ∑' (i : ℕ), (V i).indicator (fun x => w i) y) :
+  (KFlats.costAt t r) A ≤ ∑' (i : ℕ), ENNReal.ofReal (2 * R) ^ t * w i
+KFlats.dyadicLevel {D : ENNReal} {R : ℝ} (hR : 0 < R) (hd : D ≤ ENNReal.ofReal R) :
+  ∃ n, D ≤ ENNReal.ofReal (R * (1 / 2) ^ n) ∧ (D ≠ 0 → ENNReal.ofReal (2 * (R * (1 / 2) ^ n)) ≤ 4 * D)
+KFlats.weightedProjection {Y : Type} [MetricSpace Y] [SecondCountableTopology Y] (V : ℕ → Set Y) (D : ℕ → ENNReal)
+  (hd : ∀ (i : ℕ), Metric.ediam (V i) ≤ D i) {s t e R : ℝ} (hs : 0 < s) (ht : 0 ≤ t) (he : 0 < e) (hR : 0 < R)
+  (hR' : R ≤ 1) (hu : ∀ (i : ℕ), D i ≤ ENNReal.ofReal R) :
+  (KFlats.costAt t (ENNReal.ofReal (2 * R)))
+      {y | (1 - ENNReal.ofReal (1 / 2) ^ e)⁻¹ < ∑' (i : ℕ), (V i).indicator (fun x => D i ^ (s + e)) y} ≤
+    4 ^ t * ∑' (i : ℕ), D i ^ (s + t)

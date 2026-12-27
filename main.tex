@@ -14,7 +14,7 @@
 \clubpenalty=9000
 \widowpenalty=9000
 \title{Sharp Furstenberg bounds for affine flats\\in all dimensions}
-\author{Qian Peng\thanks{Corresponding author: qianpeng@student.unimelb.edu.au} \and Peiwei Wu}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
 \date{December 27, 2026}
 \begin{document}
 \maketitle
@@ -1102,9 +1102,38 @@ counts. The uniform projection estimates, the choice of restrictions
 for arbitrary laws and the passage to Hausdorff dimension are proved
 analytically. No part of the proof relies on a numerical test.
 
-\section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+\section*{Formalization}
+The companion library in \texttt{lean4/} formalizes part of
+Theorem~\ref{thm}. Let $P$ be a nonempty set of pairs $(S,a)$, where
+$S:\mathbb R^k\to\mathbb R^m$ is linear and $a\in\mathbb R^m$.
+If each graph $y=Sx+a$ meets $E$ in dimension at least $s>0$,
+the library proves
+\[
+ s+\dim P\le\dim E+km.
+\]
+Thus $\dim P=(k+1)m$ gives the sharp bound $\dim E\ge s+m$.
+The library also proves the zero-gain bound and, in graph coordinates,
+the sharp bound for nonempty hits at $s=0$. It verifies the recurrences
+for \eqref{eq:1}, finite column selection, a weighted slice collision
+estimate and compact graph examples on both outer branches of $H_\sigma$.
 
+The general lower bound still requires the analytic projection and
+information estimates and the passage to Hausdorff dimension in Section~8.
+The comparison with the Riemannian metric on $A(n,k)$ and the limiting
+rational-time construction for $\sigma<u<2-\sigma$ also remain outside
+the formalization. The file \texttt{lean4/SCOPE.md} gives the precise scope.
+
+The library uses Lean 4.35.0 and Mathlib revision \texttt{56a00585}.
+Its 25 modules supply 141 named export roots, including 107 theorems.
+All four verification stages passed. The Lean kernel accepted the exported
+proofs, and \texttt{nanoda\_bin} independently checked all 37,458 declarations
+including dependencies. The only axioms were \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript preparation and editing.
+
+\clearpage
 \begin{thebibliography}{99}
 \raggedright
 \bibitem{CS}

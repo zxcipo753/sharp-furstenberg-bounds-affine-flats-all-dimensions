@@ -1,0 +1,27 @@
+56a005855ea17e0b0958f73ec801ae140b0a1679
+2026-12-27T10:41:47Z version lean --version
+2026-12-27T10:41:47Z version PASS
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+./verify.py: OK
+2026-12-27T10:41:47Z finite python3 -I -B verify.py
+2026-12-27T10:41:53Z finite PASS
+PASS. Finite arithmetic and model checks only.
+2026-12-27T10:41:53Z build lake --wfail build
+2026-12-27T10:43:07Z build PASS
+2026-12-27T10:43:07Z checker lake env leanchecker --verbose
+2026-12-27T10:44:08Z checker PASS
+2026-12-27T10:44:08Z axioms lake env lean -j 6 logs/Axioms.lean
+2026-12-27T10:44:11Z axioms PASS
+2026-12-27T10:44:11Z statements lake env lean -j 6 logs/Statements.lean
+2026-12-27T10:44:15Z statements PASS
+2026-12-27T10:44:15Z lake env leanexport KFlats -- (roots.txt)
+{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"eb6cafb7290e8bd5f2937522d8d804f58f02bafc","version":"4.35.0"}}}
+2026-12-27T10:44:33Z export PASS
+2026-12-27T10:44:33Z paranoid lake env leanchecker-paranoid --from-export KFlats.ndjson
+2026-12-27T10:45:35Z paranoid PASS
+KFlats.ndjson: OK
+2026-12-27T10:45:35Z nanoda lake env nanoda_bin nanoda_config.json
+2026-12-27T10:45:47Z nanoda PASS
+KFlats.ndjson: OK
+KFlats.ndjson.xz: OK
+2026-12-27T10:46:04Z compression PASS

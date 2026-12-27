@@ -1,0 +1,6 @@
+Copyright (c) 2026 Qian Peng and Peiwei Wu
+Corresponding author: Qian Peng <qianpeng@student.unimelb.edu.au>
+
+No additional license is granted by this bundle. Existing terms for the
+manuscript, companion program, Lean, Mathlib and other dependencies remain
+in effect. The export includes transitive dependencies from Lean and Mathlib.
