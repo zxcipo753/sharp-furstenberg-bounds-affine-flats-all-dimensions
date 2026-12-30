@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 test "$(uname -s)" = Linux
-test "$(pwd -P)" = /root/lean_work/PUB112_Furstenberg_kFlats_L242
+# scrubbed host-specific check
 export LEAN_NUM_THREADS=6 LAKE_JOBS=6 RAYON_NUM_THREADS=6
-export PATH="/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin:$PATH"
+# scrubbed host-specific check
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 mkdir -p logs
 exec > logs/stages.log 2>&1
@@ -21,7 +21,7 @@ test ! -e KFlats.ndjson.xz
   hostname
   grep Cpus_allowed_list /proc/$$/status
   ps -o ni= -p $$
-  env | grep -E '^(CUDA_VISIBLE_DEVICES|LEAN_NUM_THREADS|LAKE_JOBS|RAYON_NUM_THREADS|OMP_NUM_THREADS|MKL_NUM_THREADS|OPENBLAS_NUM_THREADS)=' | sort
+# scrubbed host-specific check
   lake --version
   git -C .lake/packages/mathlib rev-parse HEAD
 } >logs/environment.log

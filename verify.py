@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Finite checks for Fractional intersections with affine flats.
+"""Finite checks for Sharp Furstenberg bounds for affine flats in all dimensions.
 
 Standard library only. No files, network, external imports or subprocesses.
 These are regression tests, not a decision procedure for the analytic theorem.
@@ -50,6 +50,10 @@ def index_checks():
                     gain = twice_gain(k, m, s, t, e)
                     assert old <= gain <= old + 2
                     assert 0 <= gain <= 2 * min(t, m * e)
+                    previous = (twice_gain(k,m,s-1,t,e) if s>1
+                                else 2*max(t-k*m*e,0))
+                    assert previous<=gain
+                    tally("profile monotonicity")
                     old = gain
                     if s <= (k - 1) * e:
                         smaller = twice_gain(k - 1, m, s, max(0, t - m*e), e)
@@ -90,7 +94,24 @@ def index_checks():
                 assert (m*e-a) >= (m-j-1)*e
                 assert a < d*(L-1)*e
                 assert -r*j*e-m*e+t0+m*e-a == 0
-                tally("broad, narrow and shell exponents")
+                tally("direct graph exponents (earlier proof)")
+                ar = projection(t,d,r,e)
+                tcap = min(t,(d*j+r)*e)
+                assert tcap-ar==j*e and ar<=r*(j+1)*e
+                assert r*(j+2)<=r*(m+1)
+                for ell in range(1,r+1):
+                    al = projection(t,d,ell,e)
+                    assert al==projection(ar,r,ell,e)
+                    assert r*al>=ell*ar
+                    tally("flag moments and narrow cancellation")
+                if a:
+                    # Compare integral powers in (8a), in units of 1/e.
+                    for Q in (0,e,2*e,4*e):
+                        first,second=(t-a)*Q,t*Q-e*e
+                        assert (first>=second)==(a*Q<=e*e)
+                        if a*Q>=e*e:
+                            assert a*second==(t-a)*e*e+t*(a*Q-e*e)
+                        tally("overlap powers")
     for m in range(3, 30):
         for t in range(1, 2*m*e+1):
             if t <= 2*e:
@@ -591,6 +612,186 @@ def slice_selection():
     assert all(totals[key]>0 for key in ['kept','heavy','bad_projection','localized','light_pair','light_label'])
 
 
+def pivot_checks():
+    for m in range(1,7):
+        for k in range(1,7):
+            for h in range(1,k+1):
+                for tau in (F(1,5), F(1,2), F(1), F(3,2), F(m), F(m+1)):
+                    t=(h-1)*m+tau
+                    if t>(k+1)*m:
+                        continue
+                    alpha=min(F(1),tau)
+                    critical=h-1+1/alpha
+                    assert critical>=h and tau*(critical-h+1)>=1
+                    assert all(t-i*m-1>0 for i in range(h-1))
+                    for q in (0, h-1, critical, critical+1, F(h-1+critical,2)):
+                        gain=min(q, h-1+alpha*(q-h+1), h)
+                        assert 0<=gain<=q
+                        if q>=critical:
+                            assert t*q-gain==t*q-h
+                        if tau>=1 and t<=min(h*m,k+1):
+                            assert t*q-gain==max((t-1)*q,t*q-h)
+                        tally("pivot exponents")
+    # Fixed graph in the k=m=2 chart. Direct enumeration of the
+    # median choices includes all ties and repeated selections.
+    mats=[((a,b,c),(a-c,b+c,a+b)) for a,b,c in product(range(-2,3),repeat=3)]
+    for x,y in product(range(-2,3),repeat=2):
+        active=[M for M in mats if all(abs(2*a+b*x+c*y)<=2 for a,b,c in M)]
+        def score(M):
+            return max(b*b+c*c for a,b,c in M)
+        med=sorted(map(score,active))[len(active)//2]
+        count=0
+        for U in active:
+            if score(U)<med:
+                continue
+            _,v,w=max(U,key=lambda row:row[1]**2+row[2]**2)
+            if v==w==0:
+                v=1
+            def cross(M):
+                return max(abs(v*c-w*b) for _,b,c in M)
+            rest=[M for M in active if score(M)<=med]
+            next_med=sorted(map(cross,rest))[len(rest)//2]
+            for V in rest:
+                if cross(V)<next_med:
+                    continue
+                left=[M for M in rest if cross(M)<=next_med]
+                assert 4*len(left)>=len(active)
+                assert all(cross(M)<=cross(V) for M in left)
+                count+=1
+        assert 8*count>=len(active)**2
+        tally("median pivot tuples", count)
+
+
+def strip_checks():
+    for m in range(2,8):
+        for i in range(8*m+1):
+            t=m+F(i,8)
+            theta=min(t-m,F(1,2))
+            b=m+theta
+            assert b>4*theta and 2*b<=2*m+1
+            for k in range(2,2*m+1):
+                assert 2*b-k>=2*theta
+                for q in (F(2),F(7,3),F(3),F(13,4),F(8),F(9)):
+                    a_exp=2*b-2*theta-1+m*(q-2)
+                    w_exp=2*theta-1+theta*(q-2)
+                    assert a_exp==m*q-1 and w_exp==theta*q-1
+                    assert t*q-min(2,1+q*theta)==max(m*q-1,t*q-2)
+                    if t>=m+F(1,2):
+                        assert t*q-2>=m*q-1
+                    tally("strip and moment exponents")
+
+    # Full coefficient rows. Gram determinants compare transverse
+    # lengths for each fixed first pivot without rounding.
+    def norm2(r):
+        return sum(x*x for x in r)
+
+    def median(items,weights,score):
+        total=sum(weights[i] for i in items)
+        c=0
+        for i in sorted(items,key=score):
+            c+=weights[i]
+            if 2*c>=total:
+                return score(i)
+        raise AssertionError
+
+    enlarged=0
+    for _ in range(50):
+        pts=[((0,0,0),(0,0,0))]
+        for _ in range(9):
+            pts.append(tuple(tuple(rng.randrange(-2,3) for i in range(3))
+                             for j in range(2)))
+        weights=[rng.randrange(1,7) for pt in pts]
+        for u in ((1,0,0),(1,1,1),(2,1,-1)):
+            def dot(r,v):
+                return sum(x*y for x,y in zip(r,v))
+            active=[i for i,P in enumerate(pts) if max(abs(dot(r,u)) for r in P)<=2]
+            size=sum(weights[i] for i in active)
+            def first(i):
+                return max(map(norm2,pts[i]))
+            mid=median(active,weights,first)
+            lower=[i for i in active if first(i)<=mid]
+            total=0
+            for i in active:
+                if first(i)<mid:
+                    continue
+                v=max(pts[i],key=norm2) if first(i) else (1,0,0)
+                def perp(j):
+                    return max(norm2(v)*norm2(r)-dot(v,r)**2 for r in pts[j])
+                mid2=median(lower,weights,perp)
+                for j in lower:
+                    if perp(j)<mid2:
+                        continue
+                    total+=weights[i]*weights[j]
+                    w=max(perp(i),perp(j))
+                    enlarged+=int(w>perp(j))
+                    assert w<=norm2(v)*first(i)
+                    assert 4*sum(weights[a] for a in active
+                                 if first(a)<=first(i) and perp(a)<=w)>=size
+                    tally("weighted two-pivot selections")
+            assert 8*total>=size**2
+    assert enlarged>0
+
+
+def simultaneous_examples():
+    # Test the nested schedules in (23), including every intermediate depth.
+    for m,k in ((1,1),(2,2),(2,3),(3,2)):
+        dim=m*(k+1)
+        for P,N in ((0,3),(1,4),(3,6),(2,10)):
+            L=N-P
+            for h in range(k+1):
+                slots=list(product(range(m),range(h+1,k+1),range(L)))
+                for row in range(m):
+                    cols=(0,h) if h else (0,)
+                    slots.extend((row,c,i) for i in range(L) for c in cols)
+                    slots.extend((row,c,i) for c in range(1,h) for i in range(L))
+                assert len(set(slots))==len(slots)==dim*L
+                prev=set()
+                for a in range(12*dim+1):
+                    t=F(a,12)
+                    budget=int(t*N)-int(t*P)
+                    active=set(slots[:budget])
+                    assert prev<=active
+                    prev=active
+                    for l in range(L+1):
+                        n=int(t*P)+sum(i<l for _,_,i in active)
+                        assert n>t*(P+l)-1
+                        tally("nested prefixes")
+                    if h==0:
+                        assert sum(c==0 for _,c,_ in active)==max(0,budget-k*m*L)
+                        continue
+                    rem=max(F(0),t-(k-h)*m)
+                    j,u=divmod(rem,h+1)
+                    if j==m:
+                        j,u=m-1,F(h+1)
+                    visible={(r,c,i) for r,c,i in active if c<=h}
+                    assert all(r<=j for r,_,_ in visible)
+                    assert sum(r<j for r,_,_ in visible)==j*(h+1)*L
+                    count=int(u*N)-int(u*P)
+                    assert sum(r==j for r,_,_ in visible)==count
+                    if u<=2:
+                        assert sum(r==j and c==0 for r,c,_ in visible)==(count+1)//2
+                        assert sum(r==j and c==h for r,c,_ in visible)==count//2
+                    tally("visible rows")
+    # The intercept and slope have different grid sizes for odd b.
+    for b in range(13):
+        M=1<<((b+1)//2)
+        for q in range(1,13):
+            for p in range(q+1):
+                if gcd(p,q)!=1:
+                    continue
+                nums={q*x+p*y*(M//(1<<(b//2)))
+                      for x,y in product(range(M),range(1<<(b//2)))}
+                assert len(nums)<=min(1<<b,2*q*M)
+                tally("interlaced numerator bounds")
+    for d in range(1,24):
+        for s in range(1,13):
+            assert d+min(s,d,24-d)==min(2*d,s+d,24)
+            tally("two-ends exponent")
+    assert all(twice_gain(2,2,s,24,12)==(0 if s<=12 else 24)
+               for s in range(1,25))
+    tally("evaluation jump")
+
+
 def main():
     index_checks()
     discrete_geometry()
@@ -601,6 +802,9 @@ def main():
     slice_selection()
     functional_information()
     cover_and_examples()
+    simultaneous_examples()
+    pivot_checks()
+    strip_checks()
     for name,value in checks.items():
         print(f"{name:<48} {value:>9,}")
     print("PASS. Finite arithmetic and model checks only.")
